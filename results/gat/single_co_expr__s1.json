@@ -1,0 +1,52 @@
+{
+ "name": "single co-expr",
+ "types": [
+  "co_expressed"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 1,
+ "tt": {
+  "auroc": 0.6021245458827813,
+  "auprc": 0.10948454233414101,
+  "base": 0.040955631399317405,
+  "p@10": 0.1247422680412371,
+  "mrr": 0.363741877203961,
+  "hit@10": 0.49828178694158076,
+  "n_query": 291,
+  "n_pos": 1764,
+  "n_neg": 41307
+ },
+ "tr": {
+  "auroc": 0.7165037137810139,
+  "auprc": 0.21835222286088127,
+  "base": 0.03947887500120274,
+  "p@10": 0.2465986394557823,
+  "mrr": 0.3526402560345739,
+  "hit@10": 0.4387755102040816,
+  "n_query": 294,
+  "n_pos": 8206,
+  "n_neg": 199652
+ },
+ "val_auprc": 0.07715711628344069,
+ "best_step": 495,
+ "steps": 600,
+ "sec": 5.9,
+ "gates": [
+  {
+   "co_expressed": 1.0
+  },
+  {
+   "co_expressed": 1.0
+  },
+  {
+   "co_expressed": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

@@ -1,0 +1,72 @@
+{
+ "name": "A6 label-trick",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit",
+  "gpr_shared_metabolite"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random+labels",
+ "view": "typed",
+ "labels": "all",
+ "split": 4,
+ "tt": {
+  "auroc": 0.7921998246811877,
+  "auprc": 0.27845487828453236,
+  "base": 0.03756587959415848,
+  "p@10": 0.29828178694158075,
+  "mrr": 0.5954883015626485,
+  "hit@10": 0.7972508591065293,
+  "n_query": 291,
+  "n_pos": 1618,
+  "n_neg": 41453
+ },
+ "tr": {
+  "auroc": 0.8825506870669675,
+  "auprc": 0.4893269021828044,
+  "base": 0.037665136776068274,
+  "p@10": 0.553061224489796,
+  "mrr": 0.6529454348677165,
+  "hit@10": 0.717687074829932,
+  "n_query": 294,
+  "n_pos": 7829,
+  "n_neg": 200029
+ },
+ "val_auprc": 0.2725545142291602,
+ "best_step": 330,
+ "steps": 480,
+ "sec": 18.0,
+ "gates": [
+  {
+   "co_expressed": 0.20200000703334808,
+   "same_operon": 0.20900000631809235,
+   "regulates": 0.12700000405311584,
+   "perturbation_affects": 0.09700000286102295,
+   "complex_subunit": 0.13699999451637268,
+   "gpr_shared_metabolite": 0.2290000021457672
+  },
+  {
+   "co_expressed": 0.17599999904632568,
+   "same_operon": 0.19300000369548798,
+   "regulates": 0.12399999797344208,
+   "perturbation_affects": 0.11599999666213989,
+   "complex_subunit": 0.1599999964237213,
+   "gpr_shared_metabolite": 0.23100000619888306
+  },
+  {
+   "co_expressed": 0.16099999845027924,
+   "same_operon": 0.19099999964237213,
+   "regulates": 0.1120000034570694,
+   "perturbation_affects": 0.10100000351667404,
+   "complex_subunit": 0.17100000381469727,
+   "gpr_shared_metabolite": 0.2639999985694885
+  }
+ ],
+ "n_params": 144347,
+ "device": "cuda"
+}

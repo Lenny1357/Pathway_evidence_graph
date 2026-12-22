@@ -1,0 +1,72 @@
+{
+ "name": "A6 shuffled [metabolic]",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit",
+  "gpr_shared_metabolite"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "shuffled",
+ "labels": "metabolic",
+ "split": 1,
+ "tt": {
+  "auroc": 0.5295745061918996,
+  "auprc": 0.05567388170169867,
+  "base": 0.04965179747788444,
+  "p@10": 0.05789473684210526,
+  "mrr": 0.1706100550918054,
+  "hit@10": 0.4298245614035088,
+  "n_query": 228,
+  "n_pos": 1319,
+  "n_neg": 25246
+ },
+ "tr": {
+  "auroc": 0.592420674101363,
+  "auprc": 0.06691162885263131,
+  "base": 0.04868764868764869,
+  "p@10": 0.08441558441558442,
+  "mrr": 0.1362584056856573,
+  "hit@10": 0.22077922077922077,
+  "n_query": 231,
+  "n_pos": 6242,
+  "n_neg": 121963
+ },
+ "val_auprc": 0.054203157357389675,
+ "best_step": 390,
+ "steps": 540,
+ "sec": 20.0,
+ "gates": [
+  {
+   "co_expressed": 0.1940000057220459,
+   "same_operon": 0.1860000044107437,
+   "regulates": 0.12999999523162842,
+   "perturbation_affects": 0.10499999672174454,
+   "complex_subunit": 0.1550000011920929,
+   "gpr_shared_metabolite": 0.23000000417232513
+  },
+  {
+   "co_expressed": 0.16599999368190765,
+   "same_operon": 0.1889999955892563,
+   "regulates": 0.12999999523162842,
+   "perturbation_affects": 0.12200000137090683,
+   "complex_subunit": 0.21199999749660492,
+   "gpr_shared_metabolite": 0.1809999942779541
+  },
+  {
+   "co_expressed": 0.17000000178813934,
+   "same_operon": 0.17900000512599945,
+   "regulates": 0.13099999725818634,
+   "perturbation_affects": 0.12999999523162842,
+   "complex_subunit": 0.21199999749660492,
+   "gpr_shared_metabolite": 0.17800000309944153
+  }
+ ],
+ "n_params": 97307,
+ "device": "cuda"
+}

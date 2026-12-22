@@ -1,0 +1,18 @@
+# data: raw third-party downloads (large, >100 MB files) and processed graphs (contain KEGG-derived labels)
+data/
+# Slurm logs
+logs/
+# derived / bulky outputs
+results/paper_overleaf.zip
+results/scores_xall/
+results/paper_v*_backup.tex
+*.tmp
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.toc
+*.synctex.gz
+# Python
+__pycache__/
+*.pyc

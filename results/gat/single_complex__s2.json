@@ -1,0 +1,52 @@
+{
+ "name": "single complex",
+ "types": [
+  "complex_subunit"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 2,
+ "tt": {
+  "auroc": 0.5442331162137397,
+  "auprc": 0.07945456071419688,
+  "base": 0.037147964988043,
+  "p@10": 0.09140893470790379,
+  "mrr": 0.21656797709615835,
+  "hit@10": 0.3917525773195876,
+  "n_query": 291,
+  "n_pos": 1600,
+  "n_neg": 41471
+ },
+ "tr": {
+  "auroc": 0.6022044833522014,
+  "auprc": 0.16538119841563295,
+  "base": 0.03783352096142559,
+  "p@10": 0.16020408163265304,
+  "mrr": 0.22001945727551556,
+  "hit@10": 0.29931972789115646,
+  "n_query": 294,
+  "n_pos": 7864,
+  "n_neg": 199994
+ },
+ "val_auprc": 0.08227467605516418,
+ "best_step": 375,
+ "steps": 525,
+ "sec": 5.2,
+ "gates": [
+  {
+   "complex_subunit": 1.0
+  },
+  {
+   "complex_subunit": 1.0
+  },
+  {
+   "complex_subunit": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

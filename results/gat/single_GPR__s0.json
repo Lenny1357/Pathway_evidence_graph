@@ -1,0 +1,52 @@
+{
+ "name": "single GPR",
+ "types": [
+  "gpr_shared_metabolite"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 0,
+ "tt": {
+  "auroc": 0.7381734693082025,
+  "auprc": 0.19969363485269834,
+  "base": 0.03944649532167816,
+  "p@10": 0.22620689655172413,
+  "mrr": 0.4617958649058357,
+  "hit@10": 0.7,
+  "n_query": 290,
+  "n_pos": 1699,
+  "n_neg": 41372
+ },
+ "tr": {
+  "auroc": 0.8379702432672204,
+  "auprc": 0.3551661897346201,
+  "base": 0.03794898440281346,
+  "p@10": 0.38163265306122457,
+  "mrr": 0.4887015924302743,
+  "hit@10": 0.5918367346938775,
+  "n_query": 294,
+  "n_pos": 7888,
+  "n_neg": 199970
+ },
+ "val_auprc": 0.1622875372575448,
+ "best_step": 600,
+ "steps": 600,
+ "sec": 5.5,
+ "gates": [
+  {
+   "gpr_shared_metabolite": 1.0
+  },
+  {
+   "gpr_shared_metabolite": 1.0
+  },
+  {
+   "gpr_shared_metabolite": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

@@ -1,0 +1,54 @@
+{
+ "name": "E5 late L1",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit"
+ ],
+ "arch": "late",
+ "layers": 1,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 3,
+ "tt": {
+  "auroc": 0.6109874653001622,
+  "auprc": 0.09378637454739172,
+  "base": 0.04070023914002461,
+  "p@10": 0.111340206185567,
+  "mrr": 0.2841402703599447,
+  "hit@10": 0.5017182130584192,
+  "n_query": 291,
+  "n_pos": 1753,
+  "n_neg": 41318
+ },
+ "tr": {
+  "auroc": 0.7480385972198096,
+  "auprc": 0.21623235952098963,
+  "base": 0.03809812468127279,
+  "p@10": 0.25068027210884347,
+  "mrr": 0.37100762049043934,
+  "hit@10": 0.4931972789115646,
+  "n_query": 294,
+  "n_pos": 7919,
+  "n_neg": 199939
+ },
+ "val_auprc": 0.0843958287312786,
+ "best_step": 585,
+ "steps": 600,
+ "sec": 8.5,
+ "gates": [
+  {
+   "co_expressed": 0.20100000500679016,
+   "same_operon": 0.20399999618530273,
+   "regulates": 0.20900000631809235,
+   "perturbation_affects": 0.18400000035762787,
+   "complex_subunit": 0.20200000703334808
+  }
+ ],
+ "n_params": 50911,
+ "device": "cuda"
+}

@@ -1,0 +1,1136 @@
+{
+ "rows": [
+  {
+   "n": 5,
+   "mean": 0.1016023596337178,
+   "sd": 0.02106984109525896,
+   "t": 6.140691748102675,
+   "p": 0.003565757838766723,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "KEGG, all except GPR, vs LPw, test-test",
+   "p_holm": 0.011879991083179635
+  },
+  {
+   "n": 5,
+   "mean": 0.1308272549065141,
+   "sd": 0.01507063724932331,
+   "t": 11.054557819270524,
+   "p": 0.0003807650789921335,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "KEGG, all except GPR, vs MP2, test-test",
+   "p_holm": 0.003046120631937068
+  },
+  {
+   "n": 5,
+   "mean": 0.0898673457309654,
+   "sd": 0.017615181517399527,
+   "t": 6.496651270794894,
+   "p": 0.002895538364502474,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "KEGG, curation-free, vs LPw, test-test",
+   "p_holm": 0.011879991083179635
+  },
+  {
+   "n": 5,
+   "mean": 0.12133971924693802,
+   "sd": 0.02148348652253042,
+   "t": 7.192385969476318,
+   "p": 0.0019799985138632724,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "KEGG, curation-free, vs MP2, test-test",
+   "p_holm": 0.011879991083179635
+  },
+  {
+   "n": 5,
+   "mean": 0.042482391031033864,
+   "sd": 0.01942150171739458,
+   "t": 2.7854855361464996,
+   "p": 0.04953994590674751,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "KEGG, all except GPR, vs LPw, test-train",
+   "p_holm": 0.04953994590674751
+  },
+  {
+   "n": 5,
+   "mean": 0.10865682550776534,
+   "sd": 0.01398512530327232,
+   "t": 9.89385209888179,
+   "p": 0.0005857012496754124,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "GO, all except GPR, vs LPw, test-test",
+   "p_holm": 0.004099908747727887
+  },
+  {
+   "n": 5,
+   "mean": 0.07953004623289764,
+   "sd": 0.014542941493159791,
+   "t": 6.9639194828023,
+   "p": 0.0022349832888386937,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "GO, all except GPR, vs MP2, test-test",
+   "p_holm": 0.011879991083179635
+  },
+  {
+   "n": 5,
+   "mean": 0.06913140157670206,
+   "sd": 0.007408145613126476,
+   "t": 11.883397236196638,
+   "p": 0.00028718336616256597,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "GO, curation-free, vs LPw, test-test",
+   "p_holm": 0.0025846502954630936
+  },
+  {
+   "n": 5,
+   "mean": 0.052121877639041046,
+   "sd": 0.01088939163469655,
+   "t": 6.095245438214745,
+   "p": 0.0036644899926980188,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "GO, curation-free, vs MP2, test-test",
+   "p_holm": 0.011879991083179635
+  },
+  {
+   "n": 5,
+   "mean": 0.1491417773889413,
+   "sd": 0.014377469827917327,
+   "t": 13.2096591843543,
+   "p": 0.00018974569926914826,
+   "up": 5,
+   "family": "Final model versus baselines (GAT minus baseline, AUPRC)",
+   "label": "GO, all except GPR, vs LPw, test-train",
+   "p_holm": 0.0018974569926914827
+  },
+  {
+   "n": 5,
+   "mean": 0.06639870199128348,
+   "sd": 0.008857923365178266,
+   "t": 9.54558246890772,
+   "p": 0.000672691784205544,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "KEGG: measured layers on top of genomic context",
+   "p_holm": 0.006054226057849896
+  },
+  {
+   "n": 5,
+   "mean": 0.13609961397823997,
+   "sd": 0.030266463696611186,
+   "t": 5.7262456540997055,
+   "p": 0.004604223102756894,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "KEGG: genomic context on top of measured layers",
+   "p_holm": 0.0287890214780537
+  },
+  {
+   "n": 5,
+   "mean": 0.01759859805624565,
+   "sd": 0.015279229712403265,
+   "t": 1.4667340535302875,
+   "p": 0.2163404545555489,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "KEGG: regulation + complex on top of curation-free",
+   "p_holm": 0.2163404545555489
+  },
+  {
+   "n": 5,
+   "mean": 0.251215588329844,
+   "sd": 0.03162706144602884,
+   "t": 10.114921237873219,
+   "p": 0.0005376744387373073,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "KEGG: curation-free minus degree-preserving shuffle",
+   "p_holm": 0.005376744387373072
+  },
+  {
+   "n": 5,
+   "mean": 0.006958958452824274,
+   "sd": 0.0028594853654557405,
+   "t": 3.0990681634304362,
+   "p": 0.03625385537086507,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "KEGG: shuffled control above chance",
+   "p_holm": 0.10876156611259521
+  },
+  {
+   "n": 5,
+   "mean": 0.04533602870618991,
+   "sd": 0.013717792019550461,
+   "t": 4.208564850735939,
+   "p": 0.013601841199889924,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "GO: measured layers on top of genomic context",
+   "p_holm": 0.054407364799559696
+  },
+  {
+   "n": 5,
+   "mean": 0.054223949903388455,
+   "sd": 0.012113533623466566,
+   "t": 5.700265239045944,
+   "p": 0.004680948515044189,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "GO: genomic context on top of measured layers",
+   "p_holm": 0.0287890214780537
+  },
+  {
+   "n": 5,
+   "mean": 0.04008093466215313,
+   "sd": 0.01880950359732966,
+   "t": 2.7135340114434254,
+   "p": 0.053342015245268,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "GO: regulation + complex on top of curation-free",
+   "p_holm": 0.10876156611259521
+  },
+  {
+   "n": 5,
+   "mean": 0.11146391856217261,
+   "sd": 0.016670584537834623,
+   "t": 8.51448219696955,
+   "p": 0.0010437594691720122,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "GO: curation-free minus degree-preserving shuffle",
+   "p_holm": 0.008350075753376098
+  },
+  {
+   "n": 5,
+   "mean": 0.013161956842421293,
+   "sd": 0.002837771814130902,
+   "t": 5.906330631840847,
+   "p": 0.004112717354007671,
+   "up": 5,
+   "family": "Evidence groups and controls (GAT, test-test AUPRC)",
+   "label": "GO: shuffled control above chance",
+   "p_holm": 0.0287890214780537
+  },
+  {
+   "n": 5,
+   "mean": 0.08844426602190907,
+   "sd": 0.022146443741292255,
+   "t": 5.085579500772167,
+   "p": 0.007053184677003516,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, KEGG, test-test",
+   "p_holm": 0.05642547741602813
+  },
+  {
+   "n": 5,
+   "mean": 0.10232764766472335,
+   "sd": 0.029388084407562236,
+   "t": 4.434008028912933,
+   "p": 0.01138661790966122,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, KEGG, test-train",
+   "p_holm": 0.06831970745796731
+  },
+  {
+   "n": 5,
+   "mean": 0.19062215831778845,
+   "sd": 0.08966643950556556,
+   "t": 2.707186780474234,
+   "p": 0.053693320473596866,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, KEGG, y-genes",
+   "p_holm": 0.1610799614207906
+  },
+  {
+   "n": 5,
+   "mean": 0.12207506706700282,
+   "sd": 0.023069407687509674,
+   "t": 6.73853193128077,
+   "p": 0.00252739897596092,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "GPR gain, KEGG, test-test",
+   "p_holm": 0.0252739897596092
+  },
+  {
+   "n": 5,
+   "mean": 0.028073435902333826,
+   "sd": 0.0029133187941906497,
+   "t": 12.27106684067077,
+   "p": 0.0002532997660077447,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, GO, test-test",
+   "p_holm": 0.002786297426085192
+  },
+  {
+   "n": 5,
+   "mean": 0.03853404523464961,
+   "sd": 0.009662159616576798,
+   "t": 5.078613448396036,
+   "p": 0.007087591861766546,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, GO, test-train",
+   "p_holm": 0.05642547741602813
+  },
+  {
+   "n": 5,
+   "mean": 0.009050253333116867,
+   "sd": 0.0300763826041974,
+   "t": 0.38318623375779515,
+   "p": 0.7210755362067099,
+   "up": 4,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, GO, y-genes",
+   "p_holm": 0.7210755362067099
+  },
+  {
+   "n": 5,
+   "mean": 0.030634267113625942,
+   "sd": 0.009259214139639671,
+   "t": 4.213161721570899,
+   "p": 0.013551727529649163,
+   "up": 5,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "GPR gain, GO, test-test",
+   "p_holm": 0.06831970745796731
+  },
+  {
+   "n": 5,
+   "mean": 0.06037083011957524,
+   "sd": NaN,
+   "t": 3.4416947881891122,
+   "p": 0.024872983721424855,
+   "up": null,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, KEGG minus GO, test-test",
+   "p_holm": 0.09949193488569942
+  },
+  {
+   "n": 5,
+   "mean": 0.18157190498467157,
+   "sd": NaN,
+   "t": 2.4447897438575343,
+   "p": 0.059436678942114504,
+   "up": null,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "Co-occurrence gain, KEGG minus GO, y-genes",
+   "p_holm": 0.1610799614207906
+  },
+  {
+   "n": 5,
+   "mean": 0.09144079995337687,
+   "sd": NaN,
+   "t": 4.684302390065288,
+   "p": 0.004764598165836253,
+   "up": null,
+   "family": "Label dependence (GAT, AUPRC)",
+   "label": "GPR gain, KEGG minus GO, test-test",
+   "p_holm": 0.04288138349252628
+  },
+  {
+   "n": 5,
+   "mean": -0.012845646024773921,
+   "sd": 0.012291583630572485,
+   "t": -1.330830891293717,
+   "p": 0.2540377466519728,
+   "up": 1,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove co-expr",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.009228689495027708,
+   "sd": 0.011911474410076457,
+   "t": -0.9866185467945373,
+   "p": 0.37968446517643295,
+   "up": 2,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove knockout",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.008275060222070285,
+   "sd": 0.01259409555672461,
+   "t": -0.8367176727798468,
+   "p": 0.4498262816752977,
+   "up": 1,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove cofitness",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.02011754707127632,
+   "sd": 0.01225361782418461,
+   "t": -2.0906698597162743,
+   "p": 0.1047513854969943,
+   "up": 0,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove PPI",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.0130323257608291,
+   "sd": 0.0097051311112225,
+   "t": -1.7099967442812467,
+   "p": 0.16244136544809198,
+   "up": 0,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove genetic",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.006240994997784677,
+   "sd": 0.007872634244076547,
+   "t": -1.009505112457315,
+   "p": 0.3698395527303111,
+   "up": 1,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove coabundance",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.014184481859645427,
+   "sd": 0.01091600351652873,
+   "t": -1.6547202148220952,
+   "p": 0.17332376586186962,
+   "up": 1,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove operon",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.00499642943614107,
+   "sd": 0.011562457421775195,
+   "t": -0.5502808190098013,
+   "p": 0.6114110733756193,
+   "up": 2,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove neighbourhood",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.0072458805005826245,
+   "sd": 0.010565954985289762,
+   "t": -0.8732873603962066,
+   "p": 0.4317983674543398,
+   "up": 2,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove fusion",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.07737443710835698,
+   "sd": 0.017652986748185533,
+   "t": -5.581540374035332,
+   "p": 0.005052168458982714,
+   "up": 0,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove cooccurrence",
+   "p_holm": 0.06062602150779257
+  },
+  {
+   "n": 5,
+   "mean": -0.0045674146006207785,
+   "sd": 0.014161060627782685,
+   "t": -0.4107233720286996,
+   "p": 0.7023248060353572,
+   "up": 3,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove metabolome",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.0036596846522255365,
+   "sd": 0.007010535162120305,
+   "t": -0.6647636381189965,
+   "p": 0.5425672848655322,
+   "up": 1,
+   "family": "Leave one layer out of curation-free evidence (KEGG, GAT, test-test)",
+   "label": "Remove sRNA",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": 0.007925220962274304,
+   "sd": 0.006049436439778703,
+   "t": 1.6682887635450576,
+   "p": 0.1705835386728596,
+   "up": 4,
+   "family": "Layer construction (GAT, test-test)",
+   "label": "Drop sRNA + metabolome, KEGG",
+   "p_holm": 0.6454764122793313
+  },
+  {
+   "n": 5,
+   "mean": -0.02154176353565379,
+   "sd": 0.010152751211062745,
+   "t": -2.701918676927032,
+   "p": 0.053986928409365594,
+   "up": 0,
+   "family": "Layer construction (GAT, test-test)",
+   "label": "Co-fitness -> cofit-loose in curation-free, KEGG",
+   "p_holm": 0.3239215704561936
+  },
+  {
+   "n": 5,
+   "mean": -0.028508075889984517,
+   "sd": 0.030145909449521807,
+   "t": -1.204243411931573,
+   "p": 0.29487937666961017,
+   "up": 0,
+   "family": "Layer construction (GAT, test-test)",
+   "label": "Co-fitness -> cofit-all in curation-free, KEGG",
+   "p_holm": 0.6454764122793313
+  },
+  {
+   "n": 5,
+   "mean": -0.009400082569849255,
+   "sd": 0.006274917790251118,
+   "t": -1.9076486574572276,
+   "p": 0.12909528245586627,
+   "up": 0,
+   "family": "Layer construction (GAT, test-test)",
+   "label": "Drop sRNA + metabolome, GO",
+   "p_holm": 0.6454764122793313
+  },
+  {
+   "n": 5,
+   "mean": 0.004600950715020091,
+   "sd": 0.0032850396544843617,
+   "t": 1.783535376156516,
+   "p": 0.14906890703290848,
+   "up": 5,
+   "family": "Layer construction (GAT, test-test)",
+   "label": "Co-fitness -> cofit-loose in curation-free, GO",
+   "p_holm": 0.6454764122793313
+  },
+  {
+   "n": 5,
+   "mean": 0.001939404401653627,
+   "sd": 0.003983630671551825,
+   "t": 0.6199605752748433,
+   "p": 0.5688555042778155,
+   "up": 3,
+   "family": "Layer construction (GAT, test-test)",
+   "label": "Co-fitness -> cofit-all in curation-free, GO",
+   "p_holm": 0.6454764122793313
+  },
+  {
+   "n": 5,
+   "mean": 0.144406350027057,
+   "sd": 0.019027254517260585,
+   "t": 9.664623200618312,
+   "p": 0.0006412584258133197,
+   "up": 5,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "Early-late fusion, 3 minus 1 layers, curation-free",
+   "p_holm": 0.006412584258133198
+  },
+  {
+   "n": 5,
+   "mean": 0.10579022823702607,
+   "sd": 0.019098062856783008,
+   "t": 7.053927616645159,
+   "p": 0.0021299514508359477,
+   "up": 5,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "Early-late fusion, 3 minus 1 layers, six-layer subset",
+   "p_holm": 0.019169563057523528
+  },
+  {
+   "n": 5,
+   "mean": 0.008332112337292297,
+   "sd": 0.004150622573356722,
+   "t": 2.5563283483528587,
+   "p": 0.06288216179547651,
+   "up": 5,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "Meta-path LR: typed cross-layer paths (MP2 minus MP1u), curation-free",
+   "p_holm": 0.44017513256833557
+  },
+  {
+   "n": 5,
+   "mean": 0.009201370128517383,
+   "sd": 0.02817603964033577,
+   "t": 0.41586015800873194,
+   "p": 0.6988546319038195,
+   "up": 2,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "GATv2 vs static attention, six-layer subset",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": 0.006510954660150359,
+   "sd": 0.00475651729588428,
+   "t": 1.7431323143808768,
+   "p": 0.15626495713888802,
+   "up": 5,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "+ degree-scaled sum channel, six-layer subset",
+   "p_holm": 0.9375897428333282
+  },
+  {
+   "n": 5,
+   "mean": 0.016002046979103058,
+   "sd": 0.028572349061755202,
+   "t": 0.7131885417477287,
+   "p": 0.515128751964611,
+   "up": 3,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "+ signed, bidirectional edges, six-layer subset",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": 0.004635286632107005,
+   "sd": 0.014258751640309568,
+   "t": 0.4139709379934444,
+   "p": 0.7001298740608815,
+   "up": 3,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "+ per-knockout normalisation, six-layer subset",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.019732372044348623,
+   "sd": 0.02757454586422375,
+   "t": -0.9112670976007803,
+   "p": 0.41370440224803434,
+   "up": 1,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "Residual, 6 vs 3 message-passing layers, six-layer subset",
+   "p_holm": 1.0
+  },
+  {
+   "n": 5,
+   "mean": -0.0639670089565666,
+   "sd": 0.018068176303898644,
+   "t": -4.508338195931585,
+   "p": 0.010753712849368671,
+   "up": 0,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "Output propagation (APPNP) vs none, six-layer subset",
+   "p_holm": 0.08602970279494937
+  },
+  {
+   "n": 5,
+   "mean": -0.02397220405482665,
+   "sd": 0.021228907932758195,
+   "t": -1.4379873825927132,
+   "p": 0.22381919272289316,
+   "up": 0,
+   "family": "Architecture (KEGG, test-test)",
+   "label": "Per-gene head + C&S minus pair head, curation-free",
+   "p_holm": 1.0
+  }
+ ],
+ "methods": {
+  "kegg|MEAS_C|CN|tt": [
+   0.04935405097794086,
+   0.0032764154077864513
+  ],
+  "kegg|MEAS_C|CN|tr": [
+   0.05014373123097264,
+   0.0008976990489404118
+  ],
+  "kegg|MEAS_C|LP|tt": [
+   0.07888864592733061,
+   0.007430143175872019
+  ],
+  "kegg|MEAS_C|LP|tr": [
+   0.28075118133925436,
+   0.010611237569363134
+  ],
+  "kegg|MEAS_C|LPw|tt": [
+   0.10669866266446888,
+   0.01159675865060511
+  ],
+  "kegg|MEAS_C|LPw|tr": [
+   0.32227464709403886,
+   0.009778113666665754
+  ],
+  "kegg|MEAS_C|MP2|tt": [
+   0.12915127791213377,
+   0.00822356797605298
+  ],
+  "kegg|MEAS_C|MP2|tr": [
+   0.13779464933554006,
+   0.0032503384988134547
+  ],
+  "kegg|MEAS_C|GAT|tt": [
+   0.16123817489307263,
+   0.007312797121595722
+  ],
+  "kegg|MEAS_C|GAT|tr": [
+   0.352376954134029,
+   0.006934182731812899
+  ],
+  "kegg|GENOMIC|CN|tt": [
+   0.0991936232154352,
+   0.004582236912454585
+  ],
+  "kegg|GENOMIC|CN|tr": [
+   0.11027103428239235,
+   0.002647149944692049
+  ],
+  "kegg|GENOMIC|LP|tt": [
+   0.239173511655431,
+   0.02096274260026435
+  ],
+  "kegg|GENOMIC|LP|tr": [
+   0.45223263054301166,
+   0.02174908113420519
+  ],
+  "kegg|GENOMIC|LPw|tt": [
+   0.2395763042812622,
+   0.020919231824062245
+  ],
+  "kegg|GENOMIC|LPw|tr": [
+   0.45280152563166176,
+   0.02170491745128051
+  ],
+  "kegg|GENOMIC|MP2|tt": [
+   0.14980917529509274,
+   0.008659556659904762
+  ],
+  "kegg|GENOMIC|MP2|tr": [
+   0.15985271419058575,
+   0.003952494862791487
+  ],
+  "kegg|GENOMIC|GAT|tt": [
+   0.2309390868800291,
+   0.020141167473505837
+  ],
+  "kegg|GENOMIC|GAT|tr": [
+   0.4469286878397821,
+   0.021147049654825795
+  ],
+  "kegg|NONCUR_C|CN|tt": [
+   0.0504326768216109,
+   0.0031151388599618924
+  ],
+  "kegg|NONCUR_C|CN|tr": [
+   0.05146350061987224,
+   0.0009267898970467267
+  ],
+  "kegg|NONCUR_C|LP|tt": [
+   0.12232534173641423,
+   0.010155541762036606
+  ],
+  "kegg|NONCUR_C|LP|tr": [
+   0.4546620784453145,
+   0.023117873805570757
+  ],
+  "kegg|NONCUR_C|LPw|tt": [
+   0.20747044314034718,
+   0.015992560953219506
+  ],
+  "kegg|NONCUR_C|LPw|tr": [
+   0.5162413078416174,
+   0.022931791108662027
+  ],
+  "kegg|NONCUR_C|MP2|tt": [
+   0.17599806962437453,
+   0.009609660466852925
+  ],
+  "kegg|NONCUR_C|MP2|tr": [
+   0.18898892741507728,
+   0.00395499507781456
+  ],
+  "kegg|NONCUR_C|GAT|tt": [
+   0.29733778887131257,
+   0.025515809348635142
+  ],
+  "kegg|NONCUR_C|GAT|tr": [
+   0.5456282961468744,
+   0.03190165427677826
+  ],
+  "kegg|XALL_C|CN|tt": [
+   0.05176223138416923,
+   0.0033836384638119854
+  ],
+  "kegg|XALL_C|CN|tr": [
+   0.05271559307205933,
+   0.0010253518866139984
+  ],
+  "kegg|XALL_C|LP|tt": [
+   0.12605427099909325,
+   0.009968065083304894
+  ],
+  "kegg|XALL_C|LP|tr": [
+   0.4615245000670288,
+   0.02237571986141728
+  ],
+  "kegg|XALL_C|LPw|tt": [
+   0.2133340272938405,
+   0.01669513894686927
+  ],
+  "kegg|XALL_C|LPw|tr": [
+   0.5252198715904337,
+   0.022674026390758602
+  ],
+  "kegg|XALL_C|MP2|tt": [
+   0.18410913202104412,
+   0.008269780380586407
+  ],
+  "kegg|XALL_C|MP2|tr": [
+   0.20080774666507092,
+   0.003978909324417511
+  ],
+  "kegg|XALL_C|GAT|tt": [
+   0.3149363869275582,
+   0.020286161949748412
+  ],
+  "kegg|XALL_C|GAT|tr": [
+   0.5677022626214676,
+   0.023490836919597212
+  ],
+  "kegg|ALL_C|CN|tt": [
+   0.05795120530023133,
+   0.004462848969124457
+  ],
+  "kegg|ALL_C|CN|tr": [
+   0.05886273140074448,
+   0.0010793761960670718
+  ],
+  "kegg|ALL_C|LP|tt": [
+   0.1670073356340914,
+   0.01007421390130271
+  ],
+  "kegg|ALL_C|LP|tr": [
+   0.5791656152761858,
+   0.019336353888875914
+  ],
+  "kegg|ALL_C|LPw|tt": [
+   0.31391791974924593,
+   0.019040607408265145
+  ],
+  "kegg|ALL_C|LPw|tr": [
+   0.6386220375505474,
+   0.017736739729604965
+  ],
+  "kegg|ALL_C|MP2|tt": [
+   0.2247169939102772,
+   0.00976559074937892
+  ],
+  "kegg|ALL_C|MP2|tr": [
+   0.24413442211077602,
+   0.002382585849047764
+  ],
+  "kegg|ALL_C|GAT|tt": [
+   0.437011453994561,
+   0.03216612752466463
+  ],
+  "kegg|ALL_C|GAT|tr": [
+   0.6852102226924364,
+   0.03185940930138672
+  ],
+  "kegg|NONCUR_C-shuffled|CN|tt": [
+   0.03979750726299392,
+   0.0023639157317800878
+  ],
+  "kegg|NONCUR_C-shuffled|CN|tr": [
+   0.04003472176494362,
+   0.0005018316230393068
+  ],
+  "kegg|NONCUR_C-shuffled|LP|tt": [
+   0.03986243553267137,
+   0.002011786868866992
+  ],
+  "kegg|NONCUR_C-shuffled|LP|tr": [
+   0.04298902014160204,
+   0.013318706858209392
+  ],
+  "kegg|NONCUR_C-shuffled|LPw|tt": [
+   0.04012268840730029,
+   0.0019036006101785397
+  ],
+  "kegg|NONCUR_C-shuffled|LPw|tr": [
+   0.04576879177863994,
+   0.012014274081610793
+  ],
+  "kegg|NONCUR_C-shuffled|MP2|tt": [
+   0.0725085932359287,
+   0.006072904275727739
+  ],
+  "kegg|NONCUR_C-shuffled|MP2|tr": [
+   0.07599487132690258,
+   0.0033311826568841775
+  ],
+  "kegg|NONCUR_C-shuffled|GAT|tt": [
+   0.04612220054146861,
+   0.0037126652602732504
+  ],
+  "kegg|NONCUR_C-shuffled|GAT|tr": [
+   0.05849003482429369,
+   0.006595609862468983
+  ],
+  "go|MEAS_C|CN|tt": [
+   0.06703159917362436,
+   0.005389259424316502
+  ],
+  "go|MEAS_C|CN|tr": [
+   0.06703954516845508,
+   0.0010729517459425579
+  ],
+  "go|MEAS_C|LP|tt": [
+   0.0791401334268466,
+   0.007788511433057786
+  ],
+  "go|MEAS_C|LP|tr": [
+   0.1823305275625962,
+   0.012412164334748212
+  ],
+  "go|MEAS_C|LPw|tt": [
+   0.08290145942726392,
+   0.00850394438256698
+  ],
+  "go|MEAS_C|LPw|tr": [
+   0.19488168343343784,
+   0.012908350230226549
+  ],
+  "go|MEAS_C|MP2|tt": [
+   0.1038535418494757,
+   0.010520760604476084
+  ],
+  "go|MEAS_C|MP2|tr": [
+   0.10438863376912674,
+   0.0027932407554829243
+  ],
+  "go|MEAS_C|GAT|tt": [
+   0.11501461872441232,
+   0.021307241201745833
+  ],
+  "go|MEAS_C|GAT|tr": [
+   0.24705221674448366,
+   0.03875575862784825
+  ],
+  "go|GENOMIC|CN|tt": [
+   0.058999986086713654,
+   0.002976149467034442
+  ],
+  "go|GENOMIC|CN|tr": [
+   0.05828303856890412,
+   0.0009350329574164844
+  ],
+  "go|GENOMIC|LP|tt": [
+   0.11494601067365173,
+   0.011964255999732398
+  ],
+  "go|GENOMIC|LP|tr": [
+   0.2152561618262136,
+   0.013665280219737536
+  ],
+  "go|GENOMIC|LPw|tt": [
+   0.11410974417411306,
+   0.011714946707729426
+  ],
+  "go|GENOMIC|LPw|tr": [
+   0.2136736458246722,
+   0.013474968870030024
+  ],
+  "go|GENOMIC|MP2|tt": [
+   0.08250165722710491,
+   0.0031501296361865056
+  ],
+  "go|GENOMIC|MP2|tr": [
+   0.08211327800490574,
+   0.0015788631542242243
+  ],
+  "go|GENOMIC|GAT|tt": [
+   0.12390253992161086,
+   0.009238247817774553
+  ],
+  "go|GENOMIC|GAT|tr": [
+   0.273233294063148,
+   0.012061879563955016
+  ],
+  "go|NONCUR_C|CN|tt": [
+   0.06795178829470798,
+   0.005387654000552702
+  ],
+  "go|NONCUR_C|CN|tr": [
+   0.0680907606789948,
+   0.0010759925425201772
+  ],
+  "go|NONCUR_C|LP|tt": [
+   0.09093371456579248,
+   0.009960795934237782
+  ],
+  "go|NONCUR_C|LP|tr": [
+   0.2338568292165823,
+   0.013330861497467403
+  ],
+  "go|NONCUR_C|LPw|tt": [
+   0.10010716705109872,
+   0.010734955890125561
+  ],
+  "go|NONCUR_C|LPw|tr": [
+   0.25116017452083284,
+   0.013928833572877072
+  ],
+  "go|NONCUR_C|MP2|tt": [
+   0.11711669098875974,
+   0.00956269727401857
+  ],
+  "go|NONCUR_C|MP2|tr": [
+   0.11785911469921051,
+   0.0028158606903154176
+  ],
+  "go|NONCUR_C|GAT|tt": [
+   0.1692385686278008,
+   0.015172778633574992
+  ],
+  "go|NONCUR_C|GAT|tr": [
+   0.3515095997440205,
+   0.01639212642900668
+  ],
+  "go|XALL_C|CN|tt": [
+   0.06841177393356199,
+   0.00544870604391051
+  ],
+  "go|XALL_C|CN|tr": [
+   0.0684106197732719,
+   0.0010582237547108189
+  ],
+  "go|XALL_C|LP|tt": [
+   0.09017481987978769,
+   0.010193667428218343
+  ],
+  "go|XALL_C|LP|tr": [
+   0.230852634856128,
+   0.01295577903874282
+  ],
+  "go|XALL_C|LPw|tt": [
+   0.10066267778218858,
+   0.011247110885687436
+  ],
+  "go|XALL_C|LPw|tr": [
+   0.25281685225443973,
+   0.014078981977330159
+  ],
+  "go|XALL_C|MP2|tt": [
+   0.1297894570570563,
+   0.01295043976564747
+  ],
+  "go|XALL_C|MP2|tr": [
+   0.1288270172029446,
+   0.0036399062044806764
+  ],
+  "go|XALL_C|GAT|tt": [
+   0.20931950328995388,
+   0.021884756793419096
+  ],
+  "go|XALL_C|GAT|tr": [
+   0.40195862964338114,
+   0.009258835287909889
+  ],
+  "go|ALL_C|CN|tt": [
+   0.07191378151102518,
+   0.006051405896162737
+  ],
+  "go|ALL_C|CN|tr": [
+   0.07168059633603834,
+   0.0011314390773161842
+  ],
+  "go|ALL_C|LP|tt": [
+   0.09977757232697107,
+   0.012326301407049961
+  ],
+  "go|ALL_C|LP|tr": [
+   0.2615302749227468,
+   0.01624529195203977
+  ],
+  "go|ALL_C|LPw|tt": [
+   0.11560382222870928,
+   0.013673563004205167
+  ],
+  "go|ALL_C|LPw|tr": [
+   0.28636623267683387,
+   0.016290928996423395
+  ],
+  "go|ALL_C|MP2|tt": [
+   0.1486854554134137,
+   0.015921370635147234
+  ],
+  "go|ALL_C|MP2|tr": [
+   0.1488748936907029,
+   0.0036478573432633396
+  ],
+  "go|ALL_C|GAT|tt": [
+   0.23995377040357985,
+   0.018448188843428862
+  ],
+  "go|ALL_C|GAT|tr": [
+   0.4361072179135146,
+   0.00918837448927503
+  ],
+  "go|NONCUR_C-shuffled|CN|tt": [
+   0.05441861809981622,
+   0.003093688621528064
+  ],
+  "go|NONCUR_C-shuffled|CN|tr": [
+   0.05406697012773184,
+   0.000931839031268311
+  ],
+  "go|NONCUR_C-shuffled|LP|tt": [
+   0.05469670433774434,
+   0.003277134719588197
+  ],
+  "go|NONCUR_C-shuffled|LP|tr": [
+   0.06469521678460888,
+   0.0026904318652689924
+  ],
+  "go|NONCUR_C-shuffled|LPw|tt": [
+   0.05419873924086562,
+   0.0029606808055867087
+  ],
+  "go|NONCUR_C-shuffled|LPw|tr": [
+   0.06367391313248383,
+   0.0025816588527619692
+  ],
+  "go|NONCUR_C-shuffled|MP2|tt": [
+   0.07009832320303641,
+   0.0066779771865777115
+  ],
+  "go|NONCUR_C-shuffled|MP2|tr": [
+   0.06930299496158496,
+   0.0018260127921651509
+  ],
+  "go|NONCUR_C-shuffled|GAT|tt": [
+   0.05777465006562815,
+   0.0039757899253999454
+  ],
+  "go|NONCUR_C-shuffled|GAT|tr": [
+   0.060660719246580744,
+   0.0035080205621373945
+  ]
+ },
+ "method": "Nadeau-Bengio corrected resampled t-test, J=5, n_test/n_train=0.417, Holm within family"
+}

@@ -1,0 +1,56 @@
+{
+ "name": "A6 late L3",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit",
+  "gpr_shared_metabolite"
+ ],
+ "arch": "late",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 1,
+ "tt": {
+  "auroc": 0.7031576637562652,
+  "auprc": 0.18520423751537649,
+  "base": 0.040955631399317405,
+  "p@10": 0.21237113402061858,
+  "mrr": 0.506710049672771,
+  "hit@10": 0.7044673539518901,
+  "n_query": 291,
+  "n_pos": 1764,
+  "n_neg": 41307
+ },
+ "tr": {
+  "auroc": 0.8493708665556743,
+  "auprc": 0.4401877943659706,
+  "base": 0.03947887500120274,
+  "p@10": 0.46734693877551015,
+  "mrr": 0.5858845868388831,
+  "hit@10": 0.7108843537414966,
+  "n_query": 294,
+  "n_pos": 8206,
+  "n_neg": 199652
+ },
+ "val_auprc": 0.13784989221550337,
+ "best_step": 570,
+ "steps": 600,
+ "sec": 28.2,
+ "gates": [
+  {
+   "co_expressed": 0.16899999976158142,
+   "same_operon": 0.16699999570846558,
+   "regulates": 0.1509999930858612,
+   "perturbation_affects": 0.13300000131130219,
+   "complex_subunit": 0.1679999977350235,
+   "gpr_shared_metabolite": 0.210999995470047
+  }
+ ],
+ "n_params": 161633,
+ "device": "cuda"
+}

@@ -1,0 +1,192 @@
+loaded 760 fast records, 200 GAT runs from /home/u6aaf/lennart.u6aaf/pathway_audit/results
+
+==============================================================================================================
+LABEL SET: all
+base rates: test-test 0.0392   test-train 0.0382
+
+Q1  SINGLE SOURCES — AUPRC test-test | AUPRC test-train | P@10 test-train (mean±sd over splits)
+           CN                                   MP1                                  LP                                   GAT                                  
+co-expr    0.059±0.009 0.064±0.004 0.115±0.004  0.069±0.010 0.075±0.004 0.126±0.004  0.109±0.008 0.258±0.013 0.289±0.014  0.093±0.011 0.191±0.020 0.229±0.017  
+operon     0.059±0.002 0.059±0.001 0.106±0.006  0.074±0.002 0.072±0.001 0.118±0.005  0.122±0.011 0.291±0.016 0.359±0.010  0.108±0.011 0.236±0.018 0.282±0.012  
+regulation 0.061±0.007 0.061±0.001 0.164±0.004  0.072±0.005 0.075±0.003 0.186±0.004  0.073±0.005 0.221±0.021 0.288±0.029  0.090±0.010 0.183±0.012 0.237±0.016  
+knockout   0.058±0.007 0.060±0.002 0.089±0.002  0.060±0.007 0.063±0.003 0.101±0.004  0.055±0.006 0.055±0.005 0.058±0.006  0.054±0.005 0.080±0.010 0.111±0.014  
+complex    0.050±0.001 0.051±0.003 0.067±0.004  0.060±0.002 0.062±0.002 0.085±0.004  0.073±0.007 0.168±0.027 0.155±0.017  0.073±0.007 0.135±0.017 0.152±0.008  
+GPR        0.091±0.011 0.087±0.002 0.226±0.008  0.112±0.013 0.113±0.003 0.258±0.010  0.228±0.022 0.443±0.018 0.467±0.015  0.191±0.026 0.340±0.024 0.376±0.025  
+
+Q1b LEAVE-ONE-OUT from all six — change in AUPRC when a source is REMOVED (negative = it was helping)
+  LPw  tt  -co-expr -0.029(0/5) -operon -0.035(0/5) -regulation -0.002(2/5) -knockout +0.013(5/5) -complex -0.005(0/5) -GPR -0.159(0/5)
+  LPw  tr  -co-expr -0.010(1/5) -operon -0.020(0/5) -regulation -0.016(0/5) -knockout +0.009(5/5) -complex -0.006(0/5) -GPR -0.181(0/5)
+  LP   tt  -co-expr -0.032(0/5) -operon -0.037(0/5) -regulation -0.001(2/5) -knockout +0.035(5/5) -complex -0.004(0/5) -GPR -0.145(0/5)
+  LP   tr  -co-expr -0.016(0/5) -operon -0.025(0/5) -regulation -0.013(0/5) -knockout +0.019(5/5) -complex -0.006(0/5) -GPR -0.182(0/5)
+  MP2  tt  -co-expr -0.013(0/5) -operon -0.011(0/5) -regulation -0.004(0/5) -knockout -0.000(2/5) -complex -0.006(0/5) -GPR -0.052(0/5)
+  MP2  tr  -co-expr -0.016(0/5) -operon -0.014(0/5) -regulation -0.006(0/5) -knockout -0.001(1/5) -complex -0.008(0/5) -GPR -0.052(0/5)
+  GAT  tt  -co-expr -0.001(1/5) -operon -0.006(1/5) -regulation -0.019(2/5) -knockout -0.001(3/5) -complex -0.002(2/5) -GPR -0.115(0/5)
+  GAT  tr  -co-expr -0.011(1/5) -operon -0.016(1/5) -regulation -0.032(0/5) -knockout -0.003(2/5) -complex -0.009(1/5) -GPR -0.162(0/5)
+
+Q2a META-PATH LADDER — paired AUPRC gain per step (real graph vs degree-preserving shuffle)
+  E5           MP0  -> MP1    tt +0.012±0.003 (5/5 up)   tr +0.016±0.001 (5/5 up)
+  E5           MP1  -> MP1u   tt -0.000±0.000 (2/5 up)   tr -0.000±0.000 (2/5 up)
+  E5           MP1u -> MP2    tt +0.001±0.005 (3/5 up)   tr +0.004±0.002 (5/5 up)
+  A6           MP0  -> MP1    tt +0.013±0.003 (5/5 up)   tr +0.015±0.001 (5/5 up)
+  A6           MP1  -> MP1u   tt +0.000±0.001 (3/5 up)   tr +0.001±0.000 (5/5 up)
+  A6           MP1u -> MP2    tt +0.011±0.004 (5/5 up)   tr +0.012±0.002 (5/5 up)
+  E5-shuffled  MP0  -> MP1    tt +0.001±0.002 (3/5 up)   tr +0.002±0.001 (5/5 up)
+  E5-shuffled  MP1  -> MP1u   tt +0.000±0.000 (4/5 up)   tr +0.000±0.000 (2/5 up)
+  E5-shuffled  MP1u -> MP2    tt -0.000±0.001 (1/5 up)   tr -0.000±0.001 (3/5 up)
+  A6-shuffled  MP0  -> MP1    tt +0.002±0.003 (4/5 up)   tr +0.002±0.001 (5/5 up)
+  A6-shuffled  MP1  -> MP1u   tt -0.000±0.000 (1/5 up)   tr -0.000±0.000 (2/5 up)
+  A6-shuffled  MP1u -> MP2    tt -0.000±0.001 (1/5 up)   tr -0.000±0.001 (2/5 up)
+  (MP0->MP1 same-layer 2-hop | MP1->MP1u untyped cross-layer 2-hop | MP1u->MP2 typed cross-layer 2-hop)
+
+    top cross-layer 2-hop coefficients in MP2 (A6), mean over splits:
+      2hop:GPR-GPR                 +0.231 ±0.043
+      2hop:regulation-regulation   +0.153 ±0.033
+      2hop:operon-GPR              +0.143 ±0.009
+      2hop:co-expr-operon          +0.141 ±0.019
+      2hop:complex-complex         +0.141 ±0.004
+      2hop:complex-GPR             -0.123 ±0.015
+      2hop:regulation-knockout     +0.118 ±0.020
+      2hop:co-expr-regulation      +0.078 ±0.017
+      2hop:co-expr-co-expr         +0.063 ±0.016
+      2hop:co-expr-GPR             +0.055 ±0.010
+
+Q2b GAT EARLY vs LATE FUSION by depth — AUPRC (late fusion: every path stays inside one source)
+  A6 tt   L1 early 0.117±0.013 late 0.104±0.012   L2 early 0.236±0.013 late 0.154±0.013   L3 early 0.283±0.016 late 0.189±0.011
+        early-minus-late gap: L1 0.013±0.007  L3 0.094±0.021   difference-in-differences (L3 gap - L1 gap) +0.081±0.026 (5/5 up)
+  A6 tr   L1 early 0.293±0.040 late 0.291±0.031   L2 early 0.476±0.017 late 0.378±0.024   L3 early 0.521±0.017 late 0.425±0.019
+        early-minus-late gap: L1 0.002±0.013  L3 0.096±0.017   difference-in-differences (L3 gap - L1 gap) +0.094±0.021 (5/5 up)
+  E5 tt   L1 early 0.079±0.013 late 0.089±0.011   L2 early 0.144±0.016 late 0.112±0.014   L3 early 0.166±0.014 late 0.127±0.017
+        early-minus-late gap: L1 -0.010±0.005  L3 0.040±0.020   difference-in-differences (L3 gap - L1 gap) +0.049±0.018 (5/5 up)
+  E5 tr   L1 early 0.193±0.037 late 0.228±0.021   L2 early 0.323±0.024 late 0.264±0.036   L3 early 0.356±0.009 late 0.295±0.037
+        early-minus-late gap: L1 -0.035±0.019  L3 0.062±0.038   difference-in-differences (L3 gap - L1 gap) +0.097±0.046 (5/5 up)
+  typed vs untyped (A6, L3) tt: typed 0.283±0.016 untyped 0.216±0.013  paired untyped-typed -0.067±0.016 (0/5 up)
+  typed vs untyped (A6, L3) tr: typed 0.521±0.017 untyped 0.411±0.017  paired untyped-typed -0.110±0.019 (0/5 up)
+
+Q3  METHODS on the same splits — tt AUPRC | tt P@10 | tr AUPRC | tr P@10 | tr MRR
+  CN   E5                                     0.073±0.007  0.121±0.010  0.077±0.002  0.184±0.004  0.489±0.014
+  MP2  E5                                     0.122±0.004  0.132±0.006  0.134±0.002  0.211±0.006  0.542±0.014
+  LP   E5                                     0.114±0.009  0.203±0.007  0.354±0.009  0.452±0.013  0.518±0.009
+  LPw  E5                                     0.127±0.010  0.207±0.008  0.367±0.011  0.466±0.016  0.534±0.016
+  GAT  E5                                     0.166±0.014  0.192±0.012  0.356±0.009  0.395±0.019  0.482±0.017
+  CN   A6                                     0.107±0.014  0.197±0.014  0.108±0.003  0.278±0.008  0.558±0.022
+  MP2  A6                                     0.174±0.012  0.218±0.016  0.186±0.002  0.346±0.007  0.682±0.008
+  LP   A6                                     0.259±0.026  0.328±0.018  0.537±0.018  0.617±0.006  0.694±0.008
+  LPw  A6                                     0.285±0.023  0.342±0.018  0.548±0.019  0.631±0.006  0.704±0.005
+  GAT  A6                                     0.283±0.016  0.303±0.012  0.521±0.017  0.548±0.007  0.649±0.007
+  GAT  A6 sigmoid gate                        0.298±0.029  0.310±0.019  0.540±0.022  0.572±0.008  0.668±0.008
+  GAT  A6 signed+bidir                        0.295±0.017  0.306±0.011  0.537±0.027  0.557±0.017  0.649±0.015
+  GAT  A6 signed+bidir+sigmoid                0.315±0.017  0.324±0.011  0.564±0.022  0.591±0.019  0.689±0.017
+  GAT  A6 label-trick                         0.304±0.031  0.315±0.025  0.538±0.034  0.574±0.021  0.676±0.021
+  GAT  A6 label-trick+signed+bidir+sigmoid    0.316±0.030  0.326±0.019  0.552±0.049  0.586±0.035  0.682±0.027
+  GAT  A6 measured feats                      0.285±0.027  0.309±0.017  0.481±0.039  0.522±0.027  0.669±0.021
+  GAT  A6 measured+random                     0.297±0.026  0.311±0.010  0.529±0.033  0.563±0.010  0.668±0.018
+  GAT  measured feats, no edges               0.066±0.006  0.077±0.008  0.072±0.003  0.101±0.007  0.237±0.022
+  CN   A6-shuffled                            0.052±0.004  0.062±0.007  0.049±0.001  0.057±0.005  0.128±0.013
+  LPw  A6-shuffled                            0.044±0.004  0.051±0.004  0.052±0.010  0.062±0.016  0.109±0.021
+  MP2  A6-shuffled                            0.072±0.009  0.100±0.012  0.074±0.002  0.126±0.006  0.290±0.015
+  GAT  A6 shuffled                            0.048±0.002  0.055±0.006  0.067±0.004  0.097±0.013  0.184±0.018
+
+  paired vs GAT A6 early L3 (AUPRC):
+    LP   A6                                     tt -0.024±0.013 (0/5 up)   tr +0.016±0.008 (5/5 up)
+    LPw  A6                                     tt +0.003±0.011 (3/5 up)   tr +0.027±0.013 (5/5 up)
+    MP2  A6                                     tt -0.109±0.015 (0/5 up)   tr -0.335±0.016 (0/5 up)
+    GAT  A6 sigmoid gate                        tt +0.015±0.022 (4/5 up)   tr +0.019±0.014 (5/5 up)
+    GAT  A6 signed+bidir                        tt +0.013±0.011 (4/5 up)   tr +0.016±0.016 (4/5 up)
+    GAT  A6 signed+bidir+sigmoid                tt +0.032±0.012 (5/5 up)   tr +0.043±0.017 (5/5 up)
+    GAT  A6 label-trick                         tt +0.022±0.017 (5/5 up)   tr +0.017±0.018 (4/5 up)
+    GAT  A6 label-trick+signed+bidir+sigmoid    tt +0.034±0.027 (4/5 up)   tr +0.031±0.033 (4/5 up)
+    GAT  A6 measured+random                     tt +0.014±0.020 (3/5 up)   tr +0.008±0.018 (3/5 up)
+
+  reproducibility check — 'A6 minus GPR' is the same config as 'E5 early L3': diff +0.0016 ±0.0020
+
+==============================================================================================================
+LABEL SET: metabolic
+base rates: test-test 0.0482   test-train 0.0486
+
+Q1  SINGLE SOURCES — AUPRC test-test | AUPRC test-train | P@10 test-train (mean±sd over splits)
+           CN                                   MP1                                  LP                                   GAT                                  
+co-expr    0.054±0.001 0.058±0.001 0.111±0.004  0.064±0.002 0.069±0.002 0.116±0.008  0.100±0.011 0.269±0.034 0.300±0.024      -          -          -       
+operon     0.067±0.005 0.073±0.002 0.121±0.005  0.081±0.007 0.087±0.001 0.132±0.004  0.132±0.015 0.293±0.022 0.363±0.023      -          -          -       
+regulation 0.071±0.002 0.072±0.003 0.172±0.002  0.082±0.002 0.085±0.004 0.188±0.002  0.080±0.006 0.280±0.039 0.345±0.015      -          -          -       
+knockout   0.059±0.001 0.057±0.001 0.090±0.004  0.062±0.002 0.062±0.002 0.096±0.005  0.055±0.003 0.058±0.013 0.057±0.027      -          -          -       
+complex    0.055±0.001 0.059±0.001 0.079±0.005  0.066±0.003 0.072±0.002 0.096±0.004  0.083±0.002 0.178±0.007 0.172±0.003      -          -          -       
+GPR        0.113±0.012 0.107±0.006 0.297±0.010  0.133±0.017 0.132±0.011 0.313±0.014  0.294±0.022 0.538±0.021 0.575±0.015      -          -          -       
+
+Q1b LEAVE-ONE-OUT from all six — change in AUPRC when a source is REMOVED (negative = it was helping)
+  LPw  tt  -co-expr -0.010(0/5) -operon -0.027(0/5) -regulation -0.009(1/5) -knockout +0.012(3/5) -complex -0.003(0/5) -GPR -0.223(0/5)
+  LPw  tr  -co-expr -0.001(3/5) -operon -0.013(0/5) -regulation -0.014(0/5) -knockout +0.003(4/5) -complex -0.003(0/5) -GPR -0.218(0/5)
+  LP   tt  -co-expr -0.018(0/5) -operon -0.035(0/5) -regulation -0.009(0/5) -knockout +0.028(5/5) -complex -0.003(0/5) -GPR -0.217(0/5)
+  LP   tr  -co-expr -0.005(1/5) -operon -0.015(0/5) -regulation -0.012(0/5) -knockout +0.008(4/5) -complex -0.003(0/5) -GPR -0.213(0/5)
+  MP2  tt  -co-expr -0.002(1/5) -operon -0.013(0/5) -regulation -0.002(2/5) -knockout -0.001(2/5) -complex -0.002(1/5) -GPR -0.062(0/5)
+  MP2  tr  -co-expr -0.005(0/5) -operon -0.015(0/5) -regulation -0.004(0/5) -knockout -0.002(2/5) -complex -0.004(1/5) -GPR -0.062(0/5)
+  GAT  tt  -co-expr n/a -operon n/a -regulation n/a -knockout n/a -complex n/a -GPR n/a
+  GAT  tr  -co-expr n/a -operon n/a -regulation n/a -knockout n/a -complex n/a -GPR n/a
+
+Q2a META-PATH LADDER — paired AUPRC gain per step (real graph vs degree-preserving shuffle)
+  E5           MP0  -> MP1    tt +0.008±0.004 (4/5 up)   tr +0.009±0.001 (5/5 up)
+  E5           MP1  -> MP1u   tt +0.001±0.001 (4/5 up)   tr +0.000±0.001 (4/5 up)
+  E5           MP1u -> MP2    tt +0.002±0.002 (4/5 up)   tr +0.003±0.001 (5/5 up)
+  A6           MP0  -> MP1    tt +0.014±0.007 (5/5 up)   tr +0.011±0.003 (5/5 up)
+  A6           MP1  -> MP1u   tt +0.000±0.003 (3/5 up)   tr +0.001±0.001 (4/5 up)
+  A6           MP1u -> MP2    tt +0.011±0.006 (5/5 up)   tr +0.014±0.002 (5/5 up)
+  E5-shuffled  MP0  -> MP1    tt +0.001±0.001 (4/5 up)   tr -0.000±0.000 (2/5 up)
+  E5-shuffled  MP1  -> MP1u   tt +0.000±0.000 (3/5 up)   tr -0.000±0.000 (2/5 up)
+  E5-shuffled  MP1u -> MP2    tt +0.000±0.001 (3/5 up)   tr +0.000±0.000 (2/5 up)
+  A6-shuffled  MP0  -> MP1    tt +0.002±0.001 (5/5 up)   tr +0.000±0.000 (4/5 up)
+  A6-shuffled  MP1  -> MP1u   tt +0.000±0.000 (4/5 up)   tr +0.000±0.000 (4/5 up)
+  A6-shuffled  MP1u -> MP2    tt -0.000±0.001 (3/5 up)   tr -0.000±0.001 (2/5 up)
+  (MP0->MP1 same-layer 2-hop | MP1->MP1u untyped cross-layer 2-hop | MP1u->MP2 typed cross-layer 2-hop)
+
+    top cross-layer 2-hop coefficients in MP2 (A6), mean over splits:
+      2hop:GPR-GPR                 +0.326 ±0.060
+      2hop:operon-GPR              +0.174 ±0.014
+      2hop:complex-GPR             -0.149 ±0.050
+      2hop:regulation-regulation   +0.129 ±0.043
+      2hop:regulation-knockout     +0.116 ±0.010
+      2hop:knockout-knockout       +0.086 ±0.027
+      2hop:co-expr-GPR             +0.081 ±0.035
+      2hop:complex-complex         +0.070 ±0.031
+      2hop:co-expr-complex         +0.054 ±0.027
+      2hop:co-expr-knockout        +0.054 ±0.015
+
+Q2b GAT EARLY vs LATE FUSION by depth — AUPRC (late fusion: every path stays inside one source)
+  A6 tt   L1 early     -      late     -        L2 early     -      late     -        L3 early 0.306±0.019 late 0.192±0.021
+        early-minus-late gap: L1     -       L3 0.115±0.018   difference-in-differences (L3 gap - L1 gap)   n/a
+  A6 tr   L1 early     -      late     -        L2 early     -      late     -        L3 early 0.559±0.024 late 0.444±0.033
+        early-minus-late gap: L1     -       L3 0.115±0.012   difference-in-differences (L3 gap - L1 gap)   n/a
+  E5 tt   L1 early     -      late     -        L2 early     -      late     -        L3 early 0.158±0.012 late     -     
+        early-minus-late gap: L1     -       L3     -        difference-in-differences (L3 gap - L1 gap)   n/a
+  E5 tr   L1 early     -      late     -        L2 early     -      late     -        L3 early 0.344±0.027 late     -     
+        early-minus-late gap: L1     -       L3     -        difference-in-differences (L3 gap - L1 gap)   n/a
+  typed vs untyped (A6, L3) tt: typed 0.306±0.019 untyped     -       paired untyped-typed   n/a
+  typed vs untyped (A6, L3) tr: typed 0.559±0.024 untyped     -       paired untyped-typed   n/a
+
+Q3  METHODS on the same splits — tt AUPRC | tt P@10 | tr AUPRC | tr P@10 | tr MRR
+  CN   E5                                     0.072±0.003  0.110±0.004  0.077±0.002  0.184±0.004  0.501±0.029
+  MP2  E5                                     0.111±0.010  0.119±0.008  0.126±0.004  0.202±0.006  0.560±0.026
+  LP   E5                                     0.123±0.016  0.204±0.011  0.404±0.027  0.487±0.025  0.559±0.022
+  LPw  E5                                     0.137±0.021  0.211±0.020  0.402±0.032  0.489±0.033  0.564±0.029
+  GAT  E5                                     0.158±0.012  0.171±0.008  0.344±0.027  0.397±0.018  0.487±0.025
+  CN   A6                                     0.115±0.011  0.211±0.011  0.113±0.007  0.317±0.015  0.586±0.043
+  MP2  A6                                     0.174±0.024  0.218±0.013  0.188±0.013  0.372±0.013  0.742±0.014
+  LP   A6                                     0.339±0.026  0.377±0.018  0.617±0.023  0.663±0.015  0.749±0.018
+  LPw  A6                                     0.360±0.021  0.386±0.013  0.620±0.019  0.668±0.018  0.757±0.017
+  GAT  A6                                     0.306±0.019  0.316±0.020  0.559±0.024  0.584±0.019  0.685±0.016
+  GAT  A6 label-trick                         0.330±0.033  0.328±0.028  0.568±0.045  0.599±0.034  0.706±0.030
+  CN   A6-shuffled                            0.059±0.003  0.065±0.005  0.057±0.001  0.061±0.006  0.146±0.017
+  LPw  A6-shuffled                            0.054±0.001  0.052±0.004  0.064±0.010  0.072±0.020  0.122±0.018
+  MP2  A6-shuffled                            0.074±0.005  0.081±0.007  0.077±0.004  0.105±0.012  0.248±0.038
+  GAT  A6 shuffled                            0.052±0.004  0.053±0.005  0.063±0.005  0.084±0.012  0.177±0.035
+
+  paired vs GAT A6 early L3 (AUPRC):
+    LP   A6                                     tt +0.033±0.039 (4/5 up)   tr +0.057±0.019 (5/5 up)
+    LPw  A6                                     tt +0.053±0.031 (4/5 up)   tr +0.061±0.013 (5/5 up)
+    MP2  A6                                     tt -0.133±0.021 (0/5 up)   tr -0.371±0.021 (0/5 up)
+    GAT  A6 sigmoid gate                        tt   n/a   tr   n/a
+    GAT  A6 signed+bidir                        tt   n/a   tr   n/a
+    GAT  A6 signed+bidir+sigmoid                tt   n/a   tr   n/a
+    GAT  A6 label-trick                         tt +0.024±0.018 (5/5 up)   tr +0.008±0.023 (3/5 up)
+    GAT  A6 label-trick+signed+bidir+sigmoid    tt   n/a   tr   n/a
+    GAT  A6 measured+random                     tt   n/a   tr   n/a
+
+wrote report.txt, summary.csv, fig_q1_sources.png, fig_q2_higher_order.png, fig_q3_methods.png to /home/u6aaf/lennart.u6aaf/pathway_audit/results

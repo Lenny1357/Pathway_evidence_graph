@@ -1,0 +1,770 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{txfonts}          % scalable Type1 (Times-like); after amsmath, which it redefines around
+\usepackage{microtype}
+\usepackage[labelfont=bf,font=small]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{placeins}
+\usepackage[colorlinks=true,linkcolor=linknavy,citecolor=linknavy,urlcolor=linknavy]{hyperref}
+
+\definecolor{linknavy}{HTML}{1B5097}
+\definecolor{rulegrey}{HTML}{C3C2B7}
+\definecolor{boxgrey}{HTML}{F4F3EF}
+
+% let floats fill more of a page, so text is not pushed around them
+\renewcommand{\topfraction}{0.92}
+\renewcommand{\bottomfraction}{0.75}
+\renewcommand{\textfraction}{0.07}
+\renewcommand{\floatpagefraction}{0.78}
+
+\titleformat{\section}{\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\setlist[itemize]{leftmargin=1.3em,itemsep=2pt,topsep=3pt}
+\emergencystretch=2.5em   % avoid overfull lines from long identifiers
+
+% rule-delimited "finding" statements
+\newenvironment{finding}
+  {\par\vspace{7pt}\noindent\begin{minipage}{\linewidth}%
+   {\color{rulegrey}\hrule height 0.9pt}\vspace{5pt}\itshape\small}
+  {\par\vspace{5pt}{\color{rulegrey}\hrule height 0.9pt}%
+   \end{minipage}\vspace{8pt}\par}
+
+\newcommand{\dsh}{\,--\,}
+
+\title{\vspace{-1.6cm}\textbf{Predicting pathway co-membership from integrated experimental evidence\\with a typed relational graph attention network in \textit{Escherichia coli} K-12}}
+\author{[Authors to be completed]}
+\date{\today\\[4pt]\textcolor{linknavy}{\small Draft technical report \dsh{} not yet for circulation}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+Generative models of metabolic networks are increasingly proposed for pathway discovery, and a natural
+ambition is to condition them on experimental evidence so that generated networks reflect the biology of a
+particular organism. This requires a model that turns heterogeneous gene--gene evidence into a calibrated
+signal of pathway organisation, and an honest measure of how strong that signal is.
+
+We present a typed relational graph attention network (GAT) over an integrated \textit{E.~coli} K-12
+evidence graph of 4{,}355 genes and twelve evidence layers\dsh{}co-expression, knockout response, mutant
+co-fitness, physical and genetic interactions, protein co-abundance, operon structure, conserved
+neighbourhood, gene fusion, phylogenetic co-occurrence, transcriptional regulation and protein
+complexes. Each layer has its own GATv2 attention block with a degree-scaled sum channel; directed layers
+are split by sign and receive reverse edges; knockout edges are normalised per deletion; node inputs are
+frozen random vectors, so all information must come from the edges. Under a node-level holdout with
+five splits, the model predicts KEGG pathway co-membership among held-out genes with AUPRC 0.315 (chance
+0.038; AUROC 0.79), and ranks held-out genes against annotated ones with AUPRC 0.568 (AUROC 0.90). At 50\%
+precision it recovers 25\% and 58\% of all co-member pairs in the two settings. It outperforms weighted
+label propagation and meta-path logistic regression on every evidence set and under both label sets
+(KEGG: $+0.10$ and $+0.13$ AUPRC; $p_{\text{Holm}} \leq 0.012$), and the advantage holds under Gene
+Ontology biological-process labels restricted to experimental evidence (0.209 vs 0.101 for label
+propagation, $p_{\text{Holm}} = 0.004$).
+
+Three analyses characterise where the model's signal comes from. Performance depends strongly on how many
+evidence layers support a gene: AUPRC rises from 0.20 for pairs whose weaker gene is touched by at most
+seven layers to 0.74 when both are touched by ten or more, at a nearly constant base rate, whereas total
+edge count is a weaker predictor. Two layers\dsh{}phylogenetic co-occurrence and the curated
+metabolic-model layer held out as a reference\dsh{}owe much of their value to shared provenance with KEGG
+and contribute far less under GO labels. Finally, mixing evidence types inside the network, rather than
+combining per-type predictions at the end, is significant ($+0.144$, $p_{\text{Holm}} = 0.006$). We discuss
+what these results imply for conditioning generative pathway models.
+\end{abstract}
+
+\section{Introduction}
+
+Reconstructing and extending metabolic networks is a long-standing problem. Recent work has explored
+generative models\dsh{}including diffusion models over reaction graphs\dsh{}that propose novel reactions
+and pathways rather than merely retrieving known ones. Such models can in principle be conditioned on
+organism- and condition-specific experimental data, so that proposals reflect which enzymes are actually
+expressed, co-regulated or functionally coupled in the system of interest.
+
+Guilt-by-association from functional genomics data is a well-established basis for such conditioning.
+Genes that are co-expressed, share an operon, or respond jointly to perturbation are frequently
+functionally related, and integration frameworks such as STRING combine many such channels to good effect.
+Turning this evidence into a conditioning signal raises three practical problems. The layers are not
+commensurable (a Pearson correlation, a knockout log-fold-change and a phylogenetic profile are different
+kinds of measurement) and differ by an order of magnitude in precision; the largest layers are the least
+informative; and benchmarks for the task are unusually prone to leakage, because curated pathway labels and
+several convenient covariates and edge layers derive from common sources.
+
+We address these with a typed relational graph attention network that keeps every evidence layer, and
+every sign of a directed layer, as its own learned channel, and evaluate it under controls designed to rule
+out leakage. Our contributions are:
+\begin{enumerate}[leftmargin=1.6em,itemsep=2pt,topsep=3pt]
+\item An integrated \textit{E.~coli} K-12 evidence graph of twelve public gene--gene layers, each classified
+      as directly measured, comparative-genomic or curated, with a curated metabolic-model layer kept apart
+      as a leaky reference.
+\item A relational GAT for pathway co-membership: per-layer GATv2 attention with a degree-scaled sum
+      channel, signed and bidirectional edges for directed layers, per-deletion normalisation of knockout
+      edges, independent sigmoid gates, and frozen random node identities.
+\item An evaluation with a node-level holdout, test-test and test-train settings, degree-preserving
+      shuffle controls, two label sets of independent provenance (KEGG maps and experimentally supported
+      GO terms) and corrected resampled significance tests, against label propagation, weighted label
+      propagation and meta-path logistic regression.
+\item An analysis of where the model works: operating points behind the headline AUPRC, the dependence of
+      accuracy on how much evidence supports each gene, the contribution of each layer and layer class,
+      and the components of the architecture.
+\end{enumerate}
+
+\section{Data}
+
+\subsection{Evidence graph}
+The graph covers 4{,}355 genes of \textit{E.~coli} K-12 MG1655 (b-numbers). Table~\ref{tab:edges} lists its
+layers. Every layer is treated as an undirected gene--gene relation except regulation and knockout
+response, which are directed and signed (Section~\ref{sec:model}).
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{Evidence layers. \emph{Class}: m = directly measured, g = comparative genomics / genome
+organisation, c = curated. \emph{Genes}: genes touched by at least one edge. \emph{Enrichment}: fraction of
+edges between labelled genes that join genes sharing a term, divided by the chance rate (0.038 for KEGG,
+0.044 for GO). The model uses the twelve layers in the first two blocks; GPR is a leaky reference, and the
+last two layers were built and evaluated but are not used (Section~\ref{sec:layers}).}
+\label{tab:edges}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrrrl@{}}
+\toprule
+\textbf{Layer} & \textbf{Class} & \textbf{Edges} & \textbf{Genes} & \multicolumn{2}{c}{\textbf{Enrichment}} & \textbf{Source} \\
+ & & & & KEGG & GO & \\
+\midrule
+co-expression          & m &  6{,}023 & 1{,}562 & 18.9$\times$ &  9.3$\times$ & PRECISE-1K, $|r| \geq 0.85$ \\
+knockout response      & m & 14{,}523 & 2{,}549 &  1.8$\times$ &  1.3$\times$ & PRECISE-1K, 67 deletions, $|\log_2\mathrm{FC}| \geq 1.5$ \\
+co-fitness             & m &  6{,}157 & 1{,}106 & 10.2$\times$ &  7.8$\times$ & RB-TnSeq, Keio, 162 experiments \\
+physical interaction   & m & 33{,}873 & 3{,}648 &  5.5$\times$ &  4.6$\times$ & BioGRID 4.4.246 $\cup$ STRING experimental \\
+genetic interaction    & m & 180{,}937 & 3{,}935 & 1.6$\times$ &  2.2$\times$ & BioGRID (eSGA, GIANT-coli) \\
+protein co-abundance   & m &  5{,}447 & 1{,}175 &  6.4$\times$ &  4.6$\times$ & Schmidt \textit{et al.}, 22 conditions \\
+same operon            & g &  4{,}225 & 2{,}530 & 21.9$\times$ & 13.9$\times$ & PRECISE annotation \\
+conserved neighbourhood & g &  7{,}621 & 3{,}898 & 18.3$\times$ & 10.5$\times$ & STRING v12 \\
+gene fusion            & g &  2{,}345 & 1{,}685 & 16.1$\times$ & 10.2$\times$ & STRING v12 \\
+phylogenetic co-occurrence & g & 13{,}341 & 2{,}880 & 19.2$\times$ & 8.8$\times$ & STRING v12 (eggNOG orthology) \\
+\midrule
+regulation             & c & 10{,}449 & 3{,}265 &  6.8$\times$ &  1.7$\times$ & RegulonDB, EcoCyc, ChIP-exo \\
+protein complex        & c &  1{,}839 &    475 & 26.1$\times$ & 21.0$\times$ & iJO1366 GPR AND-clauses \\
+\midrule
+GPR shared metabolite  & c & 11{,}821 & 1{,}272 & 10.8$\times$ &  8.1$\times$ & iJO1366; \textbf{leaky reference} \\
+\midrule
+knockout metabolome    & m & 16{,}102 & 2{,}923 &  0.8$\times$ &  0.9$\times$ & Fuhrer \textit{et al.}, CLR partner lists \\
+sRNA co-target         & m &  1{,}573 &    159 &  1.8$\times$ &  1.8$\times$ & RIL-seq (Melamed \textit{et al.}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Layer construction.}
+\emph{Co-expression} and \emph{knockout response} come from the PRECISE-1K compendium; knockout edges join a
+deleted gene to every gene whose expression changes with $|\log_2\mathrm{FC}| \geq 1.5$, signed by the
+direction of change. \emph{Co-fitness}: Pearson correlation of RB-TnSeq fitness profiles across 162
+experiments, restricted to 1{,}241 genes with at least one significant phenotype ($|\mathrm{fit}| > 1$,
+$|t| > 4$), keeping each gene's ten best partners with $r \geq 0.5$. \emph{Physical} and \emph{genetic
+interactions}: BioGRID records for MG1655, W3110 and K-12; W3110 records carry only gene symbols, many
+outdated (\textit{dipZ} = \textit{dsbD}, \textit{yaeT} = \textit{bamA}), so symbols were resolved through Keio
+JW identifiers and synonym tables from BioGRID and NCBI, leaving 1.8\% of 212{,}889 rows unresolved.
+\emph{Co-abundance}: Pearson correlation of $\log_{10}$ copies per cell over 22 conditions, ten best
+partners with $r \geq 0.9$. \emph{Genomic context}: STRING v12 neighbourhood, fusion and co-occurrence
+channels at score $\geq 400$. \emph{Regulation}: RegulonDB, EcoCyc and ChIP-exo interactions, signed as
+activation, repression or unsigned. \emph{Protein complex}: subunits joined by AND in iJO1366 gene--reaction
+rules. \emph{GPR shared metabolite} links genes whose reactions share a metabolite in iJO1366; because
+iJO1366 and KEGG descend from overlapping curation, it is never part of the model and is reported only as a
+reference. \emph{Knockout metabolome} uses the published context-likelihood-of-relatedness partner lists;
+\emph{sRNA co-targets} link two mRNAs bound by the same sRNA, excluding the 11 hub sRNAs with more than 50
+targets, whose cliques would otherwise make up 99\% of the layer.
+
+\paragraph{Not included.}
+Protein--metabolite binding by LiP-MS (not open access), Nichols \textit{et al.} chemical genomics (not
+retrievable; the fitness data covers the same idea), AlphaFold-Multimer complexes (no proteome-wide
+release) and $^{13}$C fluxomics, which is reaction-level and could only be mapped to genes through the
+curated gene--reaction rules treated here as leaky. Functional-annotation covariates such as COG category
+are excluded as node features: COG and KEGG are both products of comparative-genomics curation, and COG
+alone separates KEGG co-members with AUROC 0.79 without any edges.
+
+\subsection{Labels}
+\paragraph{KEGG maps.} KEGG pathway assignments, excluding global maps (\texttt{map01100} ``Metabolic
+pathways'', \texttt{map01110}, \texttt{map02010} and five others) and retaining maps of 5--100 genes:
+\textbf{105 maps over 1{,}177 genes}. Two genes are positives if they share at least one map; the chance
+rate among labelled pairs is 0.038.
+
+\paragraph{GO biological process, experimental evidence.} GOA annotations for MG1655 (GO release
+2026-07-26), kept only with evidence codes EXP, IDA, IMP, TAS or IC, propagated to ancestors over
+\texttt{is\_a} and \texttt{part\_of}, and restricted to terms of 5--100 genes: \textbf{912 terms over
+2{,}365 genes}, chance rate 0.044. Annotations inferred from sequence, orthology or phylogeny (IEA, IBA, ISS,
+ISO, ISA, ISM, IGC, RCA) are excluded because they share a basis with the comparative-genomics layers;
+annotations inferred from expression (IEP, HEP) or from genetic or physical interactions (IGI, HGI, IPI) are
+excluded because they would be circular with those layers. This label set is therefore independent of KEGG
+and of the orthology underlying the genomic-context layers.
+
+\paragraph{Poorly characterised genes.} As a proxy, genes that still carry a placeholder \textit{y}-name
+(\textit{yaaA}, \textit{ygdL}, \dots). Among labelled genes there are 61 under KEGG and 293 under GO.
+
+\section{Model}
+\label{sec:model}
+
+\paragraph{Inputs.} Each gene receives a 64-dimensional \textbf{frozen random vector} (a buffer, not a
+parameter). The model therefore cannot memorise genes; any useful representation must be built by
+aggregation over evidence edges, and a held-out gene is represented only through its neighbourhood.
+
+\paragraph{Edge types.} The twelve layers become twenty edge types. Directed layers are split by sign
+(regulation: activation, repression, unsigned; knockout: up, down), and each signed type gets a reverse
+copy, so that a regulator or a deleted gene also receives messages from its targets. Knockout edges are
+weighted by $1/(\text{number of genes the deletion affects})$, so that a single broad deletion cannot make
+hundreds of unrelated targets look alike.
+
+\paragraph{Relational attention layer.} For each edge type $r$, a GATv2 block computes attention over the
+neighbours $\mathcal{N}_r(i)$ of gene $i$,
+\[
+\alpha^{r}_{ij} = \operatorname{softmax}_{j \in \mathcal{N}_r(i)}\!\left(a_r^{\top}\,\mathrm{LeakyReLU}\big(W_r^{s} h_j + W_r^{t} h_i\big) + b_r \log w_{ij}\right),
+\]
+so that the ranking of neighbours depends on the receiving gene, and edge weights $w_{ij}$ (here the
+knockout normalisation) enter as a learned bias. Because attention weights sum to one, a weighted mean over
+neighbours cannot count how many neighbours two genes share; each block therefore adds a
+\textbf{degree-scaled sum channel}, the edge-weighted sum of messages divided by the layer's mean degree
+$\bar d_r$, with a per-head gate $c_r$ initialised at zero (so training starts from plain attention). Per-type
+outputs are combined with independent learned sigmoid gates $g_r$ (not a softmax, so that adding a layer
+cannot suppress the others):
+\[
+m^r_i = \sum_{j} \alpha^r_{ij}\, W_r^{s} h_j \;+\; c_r \odot \frac{1}{\bar d_r}\sum_{j} w_{ij}\, W_r^{s} h_j,
+\qquad
+h_i' = \mathrm{ELU}\Big(\mathrm{LN}\big(W_0 h_i + \textstyle\sum_r \sigma(g_r)\, m^r_i\big)\Big).
+\]
+We use three such layers, hidden dimension 64, four heads and dropout 0.2. Every layer mixes all edge types
+(\emph{early fusion}), so a message can travel, for instance, an operon edge and then a co-expression edge.
+
+\paragraph{Pair readout and training.} A pair is scored by a symmetric readout,
+$\mathrm{MLP}([\,h_a \odot h_b,\; |h_a - h_b|\,])$. Training is full-batch with pair-level binary
+cross-entropy over training-gene pairs and 3:1 sampled negatives, AdamW at $3\cdot 10^{-3}$, up to 3{,}000
+steps with validation AUPRC every 15 steps, patience 20 and checkpoint selection on validation AUPRC. No run
+reached the step limit (median best step about 1{,}000; training curves in Figures~\ref{fig:s_loss5} and~\ref{fig:s_lossall5}). The model has 517{,}000 parameters and trains in
+about four minutes on one GPU.
+
+\paragraph{Baselines.} Common neighbours (CN) over the union graph; label propagation (LP) of training
+labels over the union graph; weighted label propagation (LPw), each layer weighted by the log of its
+co-membership enrichment measured on training pairs only; and meta-path logistic regression (MP2), which
+scores a pair from counts of direct edges, degrees and typed same- and cross-layer two-step paths. All
+baselines see exactly the same layers and splits as the model.
+
+\section{Evaluation}
+
+\paragraph{Node-level holdout.} Labelled genes are split 60/15/25 into train, validation and test, five times
+with different seeds; every comparison is paired by split and reported as mean $\pm$ sd with the number of
+splits that went up. A test gene appears in no training pair, so no gradient involves its labels, but it
+remains in the graph and passes messages\dsh{}supervision is withheld, never topology.
+\emph{Test-test}: held-out genes ranked against each other (finding pathway partners among unannotated genes).
+\emph{Test-train}: each held-out gene ranked against all training genes (annotating a new gene against known
+pathway members). We report AUPRC (chance = base rate) and AUROC, and translate AUPRC into operating points
+(true positive rate at fixed precision). Average precision is computed with tied scores resolved as groups,
+and ranking metrics use seeded random tie-breaking.
+
+\paragraph{Controls.}
+\begin{itemize}
+\item \textbf{Degree-preserving shuffle} of every layer (stub matching; directed layers keep source out-degree
+      and target in-degree), which keeps how well-connected each gene is but destroys which genes are connected.
+\item \textbf{GPR held separate} as a leaky reference, never part of the model's evidence.
+\item \textbf{Two label sets} of independent provenance, so that layers whose value comes from shared
+      curation with KEGG can be identified.
+\end{itemize}
+
+\paragraph{Evidence groups.} \emph{Measured}: the six directly measured layers. \emph{Genomic context}:
+operon, neighbourhood, fusion, co-occurrence. \emph{Curation-free}: both. \emph{All except GPR}: curation-free
+plus regulation and complexes\dsh{}the full model. \emph{All incl.\ GPR}: the reference with the leaky layer.
+
+\subsection{Statistical testing}
+\label{sec:stats}
+The unit of analysis is the per-split result, and every comparison is paired by split. Because the five
+random splits share genes, their results are not independent and a plain paired $t$-test would be
+anti-conservative. We therefore use the corrected resampled $t$-test of Nadeau and Bengio, which inflates the
+variance of the per-split differences $d$ by the overlap between training and test sets:
+\[
+t = \frac{\bar d}{\sqrt{\left(\tfrac{1}{J} + \tfrac{n_{\text{test}}}{n_{\text{train}}}\right) s_d^2}},
+\qquad J = 5,\; \tfrac{n_{\text{test}}}{n_{\text{train}}} = \tfrac{0.25}{0.60},\; \text{df} = 4,
+\]
+with $s_d^2$ the sample variance. Comparisons between the KEGG and GO label sets, whose splits are not paired,
+use a two-sample (Welch) version with the same correction on each side. P-values are two-sided and
+Holm-adjusted within six families of comparisons (Appendix~\ref{app:stats}); we call a result significant
+at $p_{\text{Holm}} < 0.05$ and quote raw $p$ where it helps. The correction is conservative and five splits
+give little power, so ``not significant'' here usually means ``not established'', not ``no effect''. The
+coverage trend (Section~\ref{sec:abundance}) is tested with Spearman's $\rho$ across genes, each gene counted
+once.
+
+\section{Results}
+
+\subsection{Predictive performance}
+\label{sec:perf}
+
+Table~\ref{tab:methods} compares the model with the baselines on every evidence group under both label sets.
+On the full evidence set (all except GPR) with KEGG labels, the GAT reaches \textbf{0.315} test-test and
+\textbf{0.568} test-train AUPRC, against chance 0.038 and 0.213 / 0.525 for weighted label propagation, the
+strongest baseline. The advantage over LPw is $+0.102$ test-test ($5/5$ splits, $p_{\text{Holm}} = 0.012$)
+and $+0.043$ test-train ($p_{\text{Holm}} = 0.050$); over meta-path regression it is $+0.131$
+($p_{\text{Holm}} = 0.003$). Under GO labels the margin is relatively larger: 0.209 against 0.101 (LPw) and
+0.130 (MP2) test-test, and 0.402 against 0.253 test-train ($p_{\text{Holm}} \leq 0.012$ for all four
+comparisons; Appendix, Table~\ref{tab:sig1}). The GAT is the best method in nine of the ten evidence groups;
+the exception is genomic context alone under KEGG, where label propagation is equivalent (0.240 vs 0.231),
+because these layers are few, precise and need no learned weighting. With layers shuffled, every method falls
+to near chance.
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{AUPRC test-test / test-train, mean over five splits, for each method and evidence group. Bold: best
+method per row (by test-test). CN: common neighbours; LP: label propagation; LPw: weighted label propagation;
+MP2: meta-path logistic regression; GAT: this model. The row ``All except GPR'' is the full model; ``All
+incl.\ GPR'' adds the leaky reference layer.}
+\label{tab:methods}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{table_methods_v5.tex}
+\end{table}
+
+\paragraph{What an AUPRC of 0.315 means.} AUPRC averages precision over all recall levels, so it does not
+correspond to a single true positive rate. Figure~\ref{fig:pr} shows the full trade-off. Among held-out
+genes (43{,}071 pairs per split, 1{,}687 positives, base rate 3.9\%), the model recovers \textbf{12\%} of all
+co-member pairs at 80\% precision (false positive rate 0.1\%), \textbf{25\%} at 50\% precision (FPR 1.0\%)
+and 36\% at 30\% precision. The top 1\% of pairs contain 17\% of all positives at 67\% precision; recovering
+half of all positives costs precision 0.18 (still 4.6 times chance, FPR 9.8\%). Ranking a held-out gene
+against annotated genes is much easier: 58\% of positives are recovered at 50\% precision and 38\% at 80\%.
+Per query gene, which has a median of 21 true partners among the training genes, the top ten candidates
+contain 30\% of them and the top fifty 65\%. The curve is steep at the top and long-tailed: most of the
+AUPRC comes from a minority of confidently ranked pairs.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_pr_curve.png}
+\caption{\textbf{Precision--recall and ROC curves of the full model} (all layers except GPR, KEGG labels).
+Bold: mean of interpolated curves over five splits; faint: individual splits. Points mark the highest TPR
+reached at precision 0.5. The dashed line in the left panel is the chance rate. Curves come from a re-run that
+saved per-pair scores (AUPRC 0.314, against 0.315 in Table~\ref{tab:methods}).}
+\label{fig:pr}
+\end{figure}
+
+\paragraph{Controls.} Curation-free evidence is far above its degree-preserving shuffle under both label sets
+($+0.251$ KEGG, $+0.111$ GO; $p_{\text{Holm}} \leq 0.008$). The shuffled model is itself slightly above chance
+under GO ($+0.013$, $p_{\text{Holm}} = 0.029$) and less so under KEGG ($+0.007$, not significant):
+well-studied genes have both more evidence edges and more GO annotations, so degree alone carries a little
+information, and the true figures are somewhat lower than the raw AUPRC.
+
+\begin{finding}
+\textbf{Result 1.}\; The typed relational GAT is the best method on the full evidence set under both label
+sets, by 0.10--0.11 AUPRC over weighted label propagation. At even odds it recovers a quarter of pathway
+partners among unannotated genes and well over half when annotated genes are available as anchors.
+\end{finding}
+
+\subsection{Which evidence carries the signal}
+\label{sec:layers}
+
+\paragraph{Layer precision and coverage.} Table~\ref{tab:edges} and Figure~\ref{fig:layers} show how much more
+often than chance each layer's edges join genes that share a term. Genome organisation (operon, conserved
+neighbourhood, fusion), co-expression and protein complexes are precise under both label sets
+(10--26$\times$) but each touches a fraction of the labelled genes. Co-fitness is precise (8--10$\times$) with
+moderate coverage; physical interactions and co-abundance are moderately precise (5--6$\times$). The layers
+with the most edges are the least precise: genetic interactions (181{,}000 edges, 1.6--2.2$\times$) and
+knockout responses (1.3--1.8$\times$). Knockout metabolome and sRNA co-targets carry no signal as built, and
+removing them changes nothing measurable ($+0.008$ KEGG, $-0.009$ GO, neither significant), so the model
+does not use them.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_layers.png}
+\caption{\textbf{Precision and coverage of all evidence layers.} (a) Edge precision relative to chance under
+KEGG and under GO-BP experimental-evidence labels (log scale); layers sorted by GO enrichment. The grey bar
+joins the two values for each layer; long bars mark layers whose apparent precision depends on the label set.
+(b) Number of labelled genes each layer touches.}
+\label{fig:layers}
+\end{figure}
+
+\paragraph{Evidence groups.} Directly measured layers alone reach 0.161 (KEGG) and 0.115 (GO) test-test,
+genomic context alone 0.231 and 0.124 (Table~\ref{tab:methods}). The two are complementary: measured layers
+add $+0.066$ on top of genomic context under KEGG ($p_{\text{Holm}} = 0.006$) and $+0.045$ under GO
+($p = 0.014$, $p_{\text{Holm}} = 0.054$); genomic context adds $+0.136$ and $+0.054$ on top of measured layers
+($p_{\text{Holm}} = 0.029$ for both). Curated regulation and complexes add a further $+0.018$ (KEGG) and
+$+0.040$ (GO), neither significant. Taking the GO results, which are free of shared provenance, measured data
+alone recovers about a third of the full-graph signal above chance
+($(0.115-0.044)/(0.240-0.044) = 36\%$), and curation-free evidence about two thirds (64\%).
+
+\paragraph{Individual layers.} Removing a single layer from the curation-free set changes test-test AUPRC by at
+most $0.02$, with one exception: phylogenetic co-occurrence ($-0.077$, 0/5 splits up; $p = 0.005$,
+$p_{\text{Holm}} = 0.061$). All other removals lower AUPRC on average, physical interactions most
+($-0.020$, 0/5), but none is significant: the layers overlap, and the model compensates for any one of them.
+Loosening the co-fitness cut-offs raises its coverage from 1{,}106 to 3{,}141 genes but lowers its precision
+(10.2$\times$ to 7.8$\times$ on KEGG) and does not help ($-0.022$ to $-0.029$ on KEGG, $\pm 0.005$ on GO, none
+significant).
+
+\subsection{Label dependence}
+\label{sec:labels}
+
+The model is weaker under GO than under KEGG on every evidence group (Figure~\ref{fig:labels}a), but two
+layers account for a disproportionate share of the difference. Phylogenetic co-occurrence loses half its
+edge precision (19.2$\times$ to 8.8$\times$), and its contribution to the curation-free model falls from
+$+0.088$ test-test under KEGG ($p_{\text{Holm}} = 0.056$) to $+0.028$ under GO, a smaller but very consistent
+gain ($p_{\text{Holm}} = 0.003$); the difference between the two is suggestive but not significant after
+adjustment ($p = 0.025$, $p_{\text{Holm}} = 0.10$). For poorly characterised genes it contributes $+0.191$
+under KEGG ($p = 0.054$, about 15 genes per split) and nothing under GO ($+0.009$, $p = 0.72$). The GPR
+reference shows the clearest label dependence: $+0.122$ on KEGG ($p_{\text{Holm}} = 0.025$) against $+0.031$ on
+GO, a significant difference ($p_{\text{Holm}} = 0.043$). Regulation's enrichment falls from 6.8$\times$ to
+1.7$\times$. Operon, co-expression, fusion and complexes keep most of theirs.
+
+The common thread is provenance. KEGG maps are assigned through KO orthology groups and organised around
+metabolism, so evidence derived from orthology across genomes (co-occurrence) or from the metabolic model
+(GPR), and regulons characterised around metabolic pathways, agree with KEGG for reasons partly independent
+of the biology the benchmark is meant to measure. The GO set used here excludes orthology- and
+phylogeny-based annotations by construction.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_labels.png}
+\caption{\textbf{KEGG versus GO labels.} (a) GAT test-test AUPRC for evidence groups under both label sets;
+dotted lines mark the two chance rates. (b) Paired gain from adding phylogenetic co-occurrence to the
+curation-free set (test-test, test-train, and test-train restricted to \textit{y}-named genes) and from adding
+GPR to everything else. (c) Under GO, test-train AUPRC for all test genes and for \textit{y}-named test genes
+only.}
+\label{fig:labels}
+\end{figure}
+
+Poorly characterised genes are markedly harder. Under GO, their test-train AUPRC is 0.161 with the full model
+and 0.134 with curation-free evidence (chance 0.035), against 0.402 and 0.352 for all genes, which amounts to
+about two or three correct partners in the top ten.
+
+\begin{finding}
+\textbf{Result 2.}\; Measured and genomic-context evidence are complementary and both necessary. Under KEGG
+alone, metabolic-model evidence (significantly) and orthology-derived evidence (suggestively) look several
+times more useful than they are against experimentally supported GO terms; evaluating against both label
+sets is needed to tell biology from shared curation.
+\end{finding}
+
+\subsection{Performance depends on evidence abundance}
+\label{sec:abundance}
+
+How well the model does for a given gene depends on how much evidence touches it. Figure~\ref{fig:abund}
+stratifies the full model's predictions (KEGG labels) by two per-gene measures over its twelve layers: the
+number of distinct layers with at least one edge at the gene, and the total number of edges summed over
+layers. The two are only weakly correlated (Spearman $\rho = 0.26$ across labelled genes). Bins are quartiles
+of the labelled genes; a test-test pair is assigned to the bin of its less-covered gene, a test-train pair to
+the bin of its held-out gene.
+
+\paragraph{Number of layers.} This is the stronger predictor. Test-test AUPRC rises from \textbf{0.20} when the
+weaker gene is touched by at most seven layers to 0.40 (eight layers), 0.52 (nine) and \textbf{0.74} (ten to
+twelve), and AUROC from 0.75 to 0.92 (Figure~\ref{fig:abund}a--d). The base rate stays between 0.033 and 0.050,
+so the trend is not a base-rate artefact: enrichment over chance rises from 5 to 15 times. In operating-point
+terms, the TPR at 50\% precision rises from 9\% to 75\%. Test-train AUPRC rises in the same way, from 0.36 to
+0.79. The lowest bin is also the largest: 65\% of test-test pairs involve at least one gene with seven layers
+or fewer, which is why the overall AUPRC (0.315) sits close to that bin.
+
+\paragraph{Number of edges.} Binned by total edge count, AUPRC rises from 0.23 (at most 47 edges) to 0.46
+(93--247 edges) and then levels off or falls (0.43 above 248 edges; Figure~\ref{fig:abund}e--h). The genes
+with the most edges owe them largely to the two high-volume, low-precision layers, genetic interactions and
+knockout responses, so more edges beyond a moderate number add little.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.8\textheight,keepaspectratio]{fig_pr_by_abundance.png}
+\caption{\textbf{Performance by evidence abundance} (full model, KEGG labels, five splits). Panels a--d: genes
+binned by the number of evidence layers that touch them (of twelve); panels e--h: by total edge count over
+all layers. Bins are quartiles of labelled genes (ties in layer count make the first bin larger).
+(a, e) Precision--recall and (b, f) ROC curves for test-test pairs, by the bin of the pair's less-covered
+gene. (c, g) AUPRC and (d, h) AUROC per bin, mean $\pm$ sd over splits, for test-test pairs and for
+test-train queries (by the held-out gene's bin); dotted lines in (c, g) are the base rates.}
+\label{fig:abund}
+\end{figure}
+
+\paragraph{Informative evidence under GO.} The same pattern appears under GO labels when ranking quality is
+stratified by each gene's degree over the \emph{informative} layers (all curation-free layers except genetic
+interactions and knockout responses, the two with enrichment below 2.5$\times$; Figure~\ref{fig:coverage}).
+Test-train P@10 of weighted label propagation rises from \textbf{0.12} for genes with at most two informative
+edges ($n = 73$ queries) through 0.31 (3--10) and 0.43 (11--25) to \textbf{0.48--0.50} above 25 edges, against
+a chance rate of 0.044 (Spearman $\rho = 0.18$ across 1{,}794 genes, $p < 10^{-14}$). Binned by degree over all
+curation-free layers, which is dominated by the two low-precision layers, the gradient is flattened. Under
+KEGG, 93\% of labelled genes already have more than ten informative edges and the trend is weak
+($\rho = 0.06$, $p = 0.07$). Only 0.2--0.3\% of labelled genes lack an informative edge altogether.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_coverage.png}
+\caption{\textbf{Ranking quality follows informative evidence.} (a, b) Test-train P@10 of weighted label
+propagation on the curation-free set, by the held-out gene's degree over the informative layers (solid) and
+over all curation-free layers (dashed), under KEGG and GO labels; $n$ is the number of test queries per bin
+over five splits, and bins with fewer than five queries are omitted. (c) Distribution of informative degree
+over all labelled genes.}
+\label{fig:coverage}
+\end{figure}
+
+\begin{finding}
+\textbf{Result 3.}\; The model is accurate where several independent kinds of evidence meet (AUPRC 0.74 with
+ten or more layers) and weak where few do (0.20 with seven or fewer). Breadth of evidence matters more than
+its volume: the largest layers by edge count add little.
+\end{finding}
+
+\subsection{Architecture analysis}
+\label{sec:arch}
+
+\paragraph{Mixing evidence inside the network.} To test whether the model uses paths that cross evidence
+types, we compare early fusion (every layer mixes all edge types) with late fusion (one stack per type,
+combined only at the readout, so every path stays inside one type), at one and three layers. With one layer
+neither can use cross-type paths, so the change in the early-minus-late gap from one to three layers isolates
+multi-step cross-type information from other differences. On curation-free evidence the gap grows by
+$+0.144$ (5/5 splits, $p_{\text{Holm}} = 0.006$), and by $+0.106$ on a six-layer subset
+($p_{\text{Holm}} = 0.019$). Meta-path regression agrees in sign but not in size: typed cross-layer
+two-step paths add $+0.008$ (5/5, not significant). Figure~\ref{fig:s_fusion} shows the fusion curves and the contrast for every evidence set on which it was measured.
+
+\paragraph{Components.} We measured the components of the attention layer cumulatively on a six-layer subset
+of the evidence (co-expression, knockout, operon, regulation, complex, GPR). GATv2 attention ($+0.009$), the
+sum channel ($+0.007$, the only component that helps in all five splits), signed and bidirectional edges
+($+0.016$) and per-knockout normalisation ($+0.005$) each point in the right direction but none is significant
+on its own with five splits (Table~\ref{tab:sig6}, Figure~\ref{fig:s_arch}a). Depth does not help: residual connections with six layers
+change AUPRC by $-0.020$ (not significant; Figure~\ref{fig:s_arch}b), and output propagation (APPNP, ten steps) is clearly harmful
+($-0.064$, 0/5; $p = 0.011$, $p_{\text{Holm}} = 0.086$). A per-gene multi-label head with Correct \& Smooth,
+which uses training labels at prediction time, is worse than the pair head on the curation-free graph
+($-0.024$, 0/5, not significant), so we use the pair head.
+
+\begin{finding}
+\textbf{Result 4.}\; The model's advantage comes from learning, per edge type, how to combine evidence across
+types along multi-step paths; individual attention refinements contribute a few hundredths each, and depth
+beyond three layers does not help.
+\end{finding}
+
+\section{Implications for conditioning a generative pathway model}
+
+\paragraph{Condition on seeds, not from scratch.} Test-train AUPRC, ranking a gene against known pathway
+members, is roughly twice test-test AUPRC under both label sets, and at even odds the model recovers 58\% of
+partners in that setting against 25\% among unannotated genes. A conditioning signal is therefore most
+useful when the generator is given a few known genes and asked to complete the pathway.
+
+\paragraph{Keep curated metabolic evidence out of the conditioning.} The generator's pathways are subgraphs
+of the genome-scale metabolic model; conditioning on GPR or complex edges, which are derived from the same
+model, would let it copy the answer. The same caution applies, more weakly, to orthology-derived evidence when
+the target is KEGG-like.
+
+\paragraph{Use typed, per-layer evidence with learned weights.} Mixing evidence types inside the model beats
+combining them at the end, and the layers differ by an order of magnitude in precision. An unweighted union
+would be dominated by the largest and least informative layers.
+
+\paragraph{Scale the prior with evidence breadth.} Accuracy rises from AUPRC 0.20 to 0.74 with the number of
+evidence layers supporting a gene. The model's output should be weighted per gene by this breadth when used
+as a prior, and for genes with few layers, or poorly characterised genes, it narrows candidates rather than
+assigning them.
+
+\paragraph{Pathway co-membership is a proxy.} The layers measured here are dynamic and causal; pathway
+membership is static and curated. The capability these data uniquely provide is condition-specificity: which
+pathway is active under a given growth condition. A condition-holdout benchmark\dsh{}predict flux-carrying
+reactions for a held-out condition from its expression and fitness profiles\dsh{}remains the appropriate next
+evaluation.
+
+\section{Limitations}
+
+\begin{itemize}
+\item \textbf{Single organism, five splits, low power.} One \textit{E.~coli} K-12 graph and five overlapping
+  splits. With the corrected resampled $t$-test and Holm adjustment, only effects of roughly 0.05--0.1 AUPRC,
+  or very consistent smaller ones, reach significance; the architectural components and most single-layer
+  effects do not, even where they point the same way in all five splits.
+\item \textbf{Where the ablations were run.} The layer leave-one-out analysis was run on the curation-free set
+  including the two layers the model does not use, and the component ablations on a six-layer subset; both
+  are indicative of, not identical to, the final configuration. Supplementary Section~\ref{app:supp} documents these runs.
+\item \textbf{Proxy labels.} KEGG maps are coarse and partly built from the same orthology and metabolism as
+  some layers; GO terms with experimental evidence are independent of these but favour well-studied genes,
+  which the above-chance GO shuffle control reflects. Pair-level AUPRC is dominated by large terms.
+\item \textbf{Poorly characterised genes.} The \textit{y}-name proxy is crude, and under KEGG only about 15
+  such genes per split are scored, so the KEGG \textit{y}-gene numbers are indicative only.
+\item \textbf{Layer construction.} Every layer depends on first-choice thresholds; only co-fitness was
+  varied. Knockout response is built from 67 deletions; ``knockout response is weak'' describes this build.
+\item \textbf{Study bias.} Well-studied genes have more interaction data, more annotations and placeholder
+  names less often. The abundance stratification and the GO results are affected by this, and we do not
+  control for it: part of the rise of accuracy with evidence breadth may reflect how well a gene is studied
+  rather than evidence alone.
+\end{itemize}
+
+\section{Conclusion}
+
+A typed relational graph attention network over twelve public evidence layers predicts pathway
+co-membership in \textit{E.~coli} K-12 well above chance and above label propagation and meta-path
+regression, under both KEGG and experimentally supported GO labels: AUPRC 0.315 among held-out genes and 0.568
+against annotated genes on KEGG, 0.209 and 0.402 on GO. Its accuracy is concentrated where several
+independent kinds of evidence meet, reaching AUPRC 0.74 for genes touched by ten or more layers. Genome
+organisation and co-expression are robust signals under both label sets; physical interactions and
+co-fitness add smaller consistent value; the apparent strength of phylogenetic co-occurrence and of curated
+metabolic evidence is largely specific to KEGG. Directly measured data recovers about a third of the
+achievable signal and curation-free evidence about two thirds.
+
+For a generative pathway-discovery model, these results support using the model's output as a typed,
+learned prior on network topology, conditioned on seed genes, weighted by the evidence breadth of each gene
+and kept free of curated metabolic layers, and caution against expecting it to drive discovery unaided for
+poorly characterised genes.
+
+\appendix
+\section{Statistical tests}
+\label{app:stats}
+The tables below list every test behind the claims in the text (\texttt{code/significance\_v5.py}; method in
+Section~\ref{sec:stats}). $\Delta$ is the mean paired difference in AUPRC; ``Up'' is the number of splits in
+which the difference is positive; bold $p_{\text{Holm}}$ values are below 0.05.
+
+\input{table_significance_v5.tex}
+
+\FloatBarrier
+\clearpage
+\section{Supplementary figures}
+\label{app:supp}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\setcounter{figure}{0}
+
+\paragraph{Training of the final model.} Figures~\ref{fig:s_loss5} and~\ref{fig:s_lossall5} show training loss
+and validation AUPRC for the runs on the final graph behind Tables~\ref{tab:methods} and~\ref{tab:sig1}--\ref{tab:sig5}.
+No run had its best validation step near the 3{,}000-step limit. Validation AUPRC is noisy between
+evaluations because the validation set is small (15\% of labelled genes); checkpoint selection uses the best
+evaluation, and test scores are computed once at that checkpoint.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_v5.png}
+\caption{\textbf{Training curves on the final graph.} Training loss (binary cross-entropy, smoothed) and validation AUPRC for selected evidence groups under KEGG (\texttt{kegg}) and GO (\texttt{go}) labels, mean $\pm$ sd over five splits; dots mark the checkpointed best step of each split; the dashed line is the 3{,}000-step limit. \texttt{NONCUR\_C}: curation-free; \texttt{-cooc}: without phylogenetic co-occurrence; \texttt{MEAS\_C}: measured layers; \texttt{shuffled}: degree-preserving shuffle.}
+\label{fig:s_loss5}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_all_v5.png}
+\caption{\textbf{Training loss of every configuration on the final graph,} one line per split. Each title gives the number of splits whose best validation step fell within three evaluations of the step limit (none). \texttt{XALL\_C} is the full model; \texttt{ALL\_C} adds GPR; \texttt{GENOMIC}: genomic context; \texttt{+cofit\_loose}/\texttt{+cofit\_all}: looser co-fitness cut-offs; \texttt{NONCUR\_v2}: curation-free including knockout metabolome and sRNA co-targets.}
+\label{fig:s_lossall5}
+\end{figure}
+
+\paragraph{Fourteen-layer curation-free graph.} The leave-one-layer-out analysis (Table~\ref{tab:sig4}) and the
+main fusion contrast were run with the same model on curation-free evidence that still included the knockout
+metabolome and sRNA co-target layers (Figures~\ref{fig:s_loss4} and~\ref{fig:s_lossall4}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_v4.png}
+\caption{\textbf{Training curves on the fourteen-layer graph} (KEGG labels), mean $\pm$ sd over five splits; dots mark the checkpointed best step per split. \texttt{MEAS\_OLD}: co-expression and knockout; \texttt{MEAS}: all eight measured layers; \texttt{E5}: co-expression, knockout, operon, regulation, complex; \texttt{NONCUR}: curation-free; \texttt{XALL}: all except GPR; \texttt{shuffled}: degree-preserving shuffle.}
+\label{fig:s_loss4}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_all_v4.png}
+\caption{\textbf{Training loss of every configuration on the fourteen-layer graph,} one line per split, including the single-layer additions and leave-one-layer-out runs.}
+\label{fig:s_lossall4}
+\end{figure}
+
+\paragraph{Architecture analyses and development runs on a six-layer subset.} The model was developed on a
+six-layer subset of the evidence (co-expression, knockout response, operon, regulation, complex, GPR; ``five
+layers'' excludes GPR). In these figures, ``original'' denotes the starting point of that development, a
+relational GAT with static attention, softmax gates and unsigned edges; ``revised'' denotes the attention layer
+of Section~\ref{sec:model}. Runs labelled ``600 steps'' used a 600-step limit at which about half of the runs were
+still improving; all results in the main text use the 3{,}000-step limit
+(Figure~\ref{fig:s_trainlen}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_fusion.png}
+\caption{\textbf{Early versus late fusion.} (a, b) Test-test AUPRC of early-fusion (all edge types mixed in every layer) and late-fusion (one stack per type, combined at the readout) models at one to three message-passing layers, six-layer subset with and without GPR, static-attention model trained to convergence. (c) The difference-in-differences $(\text{gap at 3 layers}) - (\text{gap at 1 layer})$, early minus late, for every setting in which it was measured, mean $\pm$ sd over five splits; the last row is the curation-free contrast reported in Section~\ref{sec:arch}.}
+\label{fig:s_fusion}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_architecture.png}
+\caption{\textbf{Components of the attention layer} (six-layer subset, KEGG). (a) Components added cumulatively to the static-attention model (last row: knockout response as per-gene features instead of normalised edges). (b) Depth, residual connections and output propagation (APPNP), all with the components in (a). Large points are means $\pm$ sd, small points individual splits; the dashed line is the static-attention model. (c) Methods on the same splits, including the per-gene head with Correct \& Smooth.}
+\label{fig:s_arch}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_v3.png}
+\caption{\textbf{Training curves of the component runs} (six-layer subset, KEGG), mean $\pm$ sd over five splits, for key configurations; dots mark the checkpointed best step per split.}
+\label{fig:s_loss3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_all_v3.png}
+\caption{\textbf{Training loss of every component run} (six-layer subset), one line per split.}
+\label{fig:s_lossall3}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_sources_original.png}
+\caption{\textbf{Single layers of the six-layer subset} (KEGG, static-attention model, converged). (a) Each layer alone, test-test AUPRC, mean $\pm$ sd over five splits; the dashed line is chance. (b) Change in test-test AUPRC when one layer is removed from all six, paired by split; negative values mean the layer was helping.}
+\label{fig:s_sources6}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_training_length.png}
+\caption{\textbf{Sensitivity to the step limit} (six-layer subset, static-attention model). (a) Validation AUPRC, mean $\pm$ sd over five splits, under a 600-step and a 3{,}000-step limit (the mean is drawn while at least three splits are still training). (b) Test-test AUPRC of every configuration under both limits; orange points had their best step at the 600-step limit in at least three of five splits. Points above the diagonal improved with longer training.}
+\label{fig:s_trainlen}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves.png}
+\caption{\textbf{Training curves under the 600-step limit} (six-layer subset, static-attention model, key configurations), mean $\pm$ sd over five splits; dots mark the checkpointed best step per split.}
+\label{fig:s_loss600}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_all.png}
+\caption{\textbf{Training loss of every configuration under the 600-step limit,} one line per split; titles give the number of splits whose best step fell near the limit.}
+\label{fig:s_lossall600}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_long.png}
+\caption{\textbf{Training curves under the 3{,}000-step limit} (six-layer subset, static-attention model, key configurations), mean $\pm$ sd over five splits.}
+\label{fig:s_losslong}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_loss_curves_all_long.png}
+\caption{\textbf{Training loss of every configuration under the 3{,}000-step limit} (six-layer subset), one line per split.}
+\label{fig:s_lossalllong}
+\end{figure}
+
+\paragraph{First analysis of the six-layer subset.} Figures~\ref{fig:s_q1}--\ref{fig:s_q3} are the first
+comparison of layers and methods on the six-layer subset, with the 600-step limit (``all 6'': all six layers;
+``all 5 experim.'': without GPR). GAT numbers in these figures are therefore somewhat lower than when trained to
+convergence (Figure~\ref{fig:s_trainlen}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_q1_sources.png}
+\caption{\textbf{Layers of the six-layer subset, 600-step limit} (KEGG). Each layer alone, held-out genes against each other (left) and against all training genes (middle), for meta-path logistic regression, label propagation and the GAT; dotted lines are chance. Right: change in test-test AUPRC when one layer is removed from all six. Mean $\pm$ sd over five splits.}
+\label{fig:s_q1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_q2_higher_order.png}
+\caption{\textbf{Cross-layer information, 600-step limit} (KEGG). Left: paired gain in test-test AUPRC of meta-path logistic regression from adding same-layer two-step paths, untyped cross-layer paths and typed cross-layer paths, on real and shuffled layers. Right: early- versus late-fusion GAT at one to three message-passing layers. Mean $\pm$ sd over five splits.}
+\label{fig:s_q2}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_q3_methods.png}
+\caption{\textbf{Methods on all six layers, 600-step limit} (KEGG). Test-test (left) and test-train (right) AUPRC for common neighbours, meta-path logistic regression, label propagation (plain and weighted) and GAT variants: static attention; signed, bidirectional edges with sigmoid gates; the label trick (training labels as input features), alone and with signed edges; and measured node features. Dotted lines are chance; mean $\pm$ sd over five splits.}
+\label{fig:s_q3}
+\end{figure}
+
+\clearpage
+\section*{Code and data availability}
+\small\raggedright
+Graph construction: \texttt{ecoli\_data.py}, \texttt{build\_graph\_v2.py}, \texttt{build\_graph\_v3.py}
+(evidence layers, KEGG and GO labels); raw downloads in \texttt{data/raw\_v2/}, final graph in
+\texttt{data/ecoli\_v3}. Model: \texttt{gat3.py}; training and evaluation: \texttt{run\_gat\_sweep.py}
+(suites \texttt{v3}--\texttt{v5}) and \texttt{harness.py} (splits, evaluation, controls); baselines:
+\texttt{fast\_methods.py}, \texttt{fast\_v5.py}. Analysis: \texttt{significance\_v5.py} (tests, method
+table), \texttt{pr\_operating\_points.py} and \texttt{plot\_pr\_curves.py} (operating points, PR/ROC curves),
+\texttt{pr\_by\_abundance.py} (abundance stratification), \texttt{make\_paper\_figs.py} (remaining figures), \texttt{plot\_curves.py} (training curves).
+Sources: PRECISE-1K, RegulonDB, EcoCyc, iJO1366, Fitness Browser (Price \textit{et al.} 2018), BioGRID
+4.4.246, STRING v12, Schmidt \textit{et al.} 2016, Fuhrer \textit{et al.} 2017, Melamed \textit{et al.} 2016,
+NCBI Gene, GOA and the Gene Ontology.
+
+\end{document}

@@ -1,0 +1,68 @@
+{
+ "name": "E5 shuffled",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "shuffled",
+ "labels": "all",
+ "split": 1,
+ "tt": {
+  "auroc": 0.5077594832608684,
+  "auprc": 0.04384790100936852,
+  "base": 0.040955631399317405,
+  "p@10": 0.044329896907216504,
+  "mrr": 0.1394760922742138,
+  "hit@10": 0.3470790378006873,
+  "n_query": 291,
+  "n_pos": 1764,
+  "n_neg": 41307
+ },
+ "tr": {
+  "auroc": 0.5491321536690512,
+  "auprc": 0.05667042086762327,
+  "base": 0.03947887500120274,
+  "p@10": 0.08435374149659865,
+  "mrr": 0.1421185463588423,
+  "hit@10": 0.20748299319727892,
+  "n_query": 294,
+  "n_pos": 8206,
+  "n_neg": 199652
+ },
+ "val_auprc": 0.035253929104686166,
+ "best_step": 345,
+ "steps": 495,
+ "sec": 15.8,
+ "gates": [
+  {
+   "co_expressed": 0.24199999868869781,
+   "same_operon": 0.24199999868869781,
+   "regulates": 0.16500000655651093,
+   "perturbation_affects": 0.15600000321865082,
+   "complex_subunit": 0.19499999284744263
+  },
+  {
+   "co_expressed": 0.21699999272823334,
+   "same_operon": 0.2460000067949295,
+   "regulates": 0.1469999998807907,
+   "perturbation_affects": 0.1379999965429306,
+   "complex_subunit": 0.2529999911785126
+  },
+  {
+   "co_expressed": 0.21699999272823334,
+   "same_operon": 0.23899999260902405,
+   "regulates": 0.15299999713897705,
+   "perturbation_affects": 0.14800000190734863,
+   "complex_subunit": 0.24300000071525574
+  }
+ ],
+ "n_params": 84620,
+ "device": "cuda"
+}

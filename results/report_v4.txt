@@ -1,0 +1,116 @@
+========================================================================================================================
+ROUND 3 — extended evidence graph (data/ecoli_v2): 9 new layers, KEGG all 105 maps, 5 node splits
+loaded 46 fast configs, 37 GAT configs
+
+0  LAYERS — coverage and edge precision among labelled genes (precision = share a KEGG map | edge)
+   layer          class        edges   genes lab.genes  lab.pairs precision enrichment
+   co-expr        measured      6023    1562       570       1234     0.712      18.9x
+   knockout       measured     14290    2549       737       1875     0.068       1.8x
+   cofitness      measured      6157    1106       445       1830     0.383      10.2x
+   metabolome     measured     16102    2923       727        162     0.031       0.8x
+   PPI            measured     33873    3648      1138       6249     0.208       5.5x
+   genetic        measured    180937    3935      1085      18720     0.061       1.6x
+   coabundance    measured      5447    1175       512       1175     0.242       6.4x
+   sRNA           measured      1573     159        51        162     0.068       1.8x
+   operon         genomic       4225    2530       833        932     0.824      21.9x
+   neighbourhood  genomic       7621    3898      1128       1289     0.690      18.3x
+   fusion         genomic       2345    1685       728        677     0.607      16.1x
+   cooccurrence   genomic      13341    2880       985       2201     0.724      19.2x
+   regulation     curated       8952    2981       985        652     0.255       6.8x
+   complex        curated        803     475       215        258     0.984      26.1x
+   GPR            curated      14431    1272       787       5701     0.405      10.8x
+   base rate (random labelled pair shares a map): 0.038
+
+1  EACH LAYER ALONE — AUPRC test-test | test-train (fast methods), sorted by LP test-test
+   layer          class     CN tt        CN tr        LP tt        LP tr        MP1 tt       MP1 tr      
+   GPR            curated   0.091±0.011  0.087±0.002  0.228±0.022  0.443±0.018  0.112±0.013  0.113±0.003 
+   cooccurrence   genomic   0.090±0.007  0.098±0.004  0.218±0.025  0.427±0.022  0.127±0.011  0.134±0.005 
+   operon         genomic   0.059±0.002  0.059±0.001  0.122±0.011  0.291±0.016  0.074±0.002  0.072±0.001 
+   co-expr        measured  0.059±0.009  0.064±0.004  0.109±0.008  0.258±0.013  0.069±0.010  0.075±0.004 
+   neighbourhood  genomic   0.062±0.002  0.063±0.002  0.106±0.011  0.242±0.013  0.079±0.002  0.079±0.003 
+   fusion         genomic   0.048±0.003  0.048±0.001  0.092±0.015  0.227±0.025  0.059±0.004  0.059±0.002 
+   complex        curated   0.050±0.001  0.051±0.003  0.073±0.007  0.168±0.027  0.060±0.002  0.062±0.002 
+   regulation     curated   0.061±0.007  0.061±0.001  0.073±0.005  0.221±0.021  0.072±0.005  0.075±0.003 
+   cofitness      measured  0.056±0.003  0.057±0.001  0.070±0.008  0.123±0.013  0.062±0.004  0.063±0.001 
+   PPI            measured  0.054±0.005  0.056±0.002  0.067±0.005  0.181±0.017  0.069±0.002  0.073±0.002 
+   knockout       measured  0.058±0.007  0.060±0.002  0.055±0.006  0.055±0.005  0.060±0.007  0.063±0.003 
+   genetic        measured  0.043±0.002  0.043±0.001  0.051±0.001  0.044±0.016  0.053±0.002  0.053±0.001 
+   coabundance    measured  0.043±0.003  0.042±0.001  0.050±0.004  0.087±0.012  0.048±0.005  0.047±0.001 
+   metabolome     measured  0.039±0.001  0.039±0.001  0.041±0.002  0.054±0.009  0.040±0.001  0.040±0.001 
+   sRNA           measured  0.039±0.002  0.038±0.001  0.039±0.002  0.040±0.002  0.040±0.002  0.039±0.001 
+
+2  EVIDENCE GROUPS — AUPRC (tt | tr) and test-train P@10
+   MEAS_OLD = co-expression + knockout | MEAS = all 8 measured | GENOMIC = operon + 3 STRING genomic-context
+   NONCUR = MEAS + GENOMIC (no curation) | E5 = original five | XALL = everything but GPR | ALLV2 = + GPR
+   group     LP                       LPw                      MP2                      GAT pair                 GAT node + C&S          
+   MEAS_OLD  0.073|0.245              0.078|0.259              0.086|0.090              0.112|0.246                  -                   
+   MEAS      0.079|0.279              0.106|0.323              0.129|0.138              0.164|0.353              0.133|0.314             
+   GENOMIC   0.239|0.452              0.240|0.453              0.150|0.160              0.230|0.444                  -                   
+   NONCUR    0.121|0.451              0.207|0.517              0.175|0.189              0.289|0.536              0.265|0.514             
+   E5        0.114|0.354              0.127|0.367              0.122|0.134              0.206|0.425                  -                   
+   XALL      0.125|0.458              0.213|0.526              0.182|0.200              0.314|0.570              0.283|0.536             
+   ALLV2     0.165|0.577              0.313|0.639              0.222|0.243              0.443|0.690              0.374|0.628             
+   test-train P@10:  MEAS_OLD LPw 0.311 GAT 0.292  MEAS LPw 0.407 GAT 0.399  GENOMIC LPw 0.573 GAT 0.496  NONCUR LPw 0.601 GAT 0.580  E5 LPw 0.466 GAT 0.454  XALL LPw 0.606 GAT 0.600  ALLV2 LPw 0.699 GAT 0.706
+
+   paired gains (AUPRC tt | tr):
+   measured: new layers on top of co-expr+knockout      LPw tt +0.029±0.005 (5/5 up) tr +0.064±0.008 (5/5 up) | GAT tt +0.052±0.013 (5/5 up) tr +0.107±0.026 (5/5 up)
+   curation-free vs original E5                         LPw tt +0.080±0.009 (5/5 up) tr +0.150±0.022 (5/5 up) | GAT tt +0.083±0.016 (5/5 up) tr +0.111±0.025 (5/5 up)
+   original E5 + all new layers                         LPw tt +0.086±0.010 (5/5 up) tr +0.159±0.021 (5/5 up) | GAT tt +0.108±0.012 (5/5 up) tr +0.144±0.023 (5/5 up)
+   what GPR still adds on top of everything             LPw tt +0.100±0.020 (5/5 up) tr +0.113±0.024 (5/5 up) | GAT tt +0.129±0.024 (5/5 up) tr +0.120±0.020 (5/5 up)
+   what curation (regulation, complex) adds to NONCUR   LPw tt +0.006±0.002 (5/5 up) tr +0.009±0.000 (5/5 up) | GAT tt +0.025±0.014 (5/5 up) tr +0.033±0.008 (5/5 up)
+
+3  ADD ONE NEW LAYER TO THE ORIGINAL E5 — paired AUPRC gain over E5
+   added          LPw tt                   LPw tr                   GAT tt                   GAT tr                  
+   cofitness      +0.014±0.008 (5/5 up)    +0.015±0.008 (5/5 up)    -0.000±0.013 (3/5 up)    -0.005±0.038 (4/5 up)   
+   metabolome     +0.010±0.004 (5/5 up)    +0.001±0.004 (3/5 up)    -0.002±0.009 (2/5 up)    -0.011±0.028 (3/5 up)   
+   PPI            +0.035±0.009 (5/5 up)    +0.036±0.018 (5/5 up)    +0.008±0.010 (4/5 up)    +0.010±0.033 (4/5 up)   
+   genetic        -0.004±0.005 (1/5 up)    +0.005±0.006 (4/5 up)    +0.011±0.008 (4/5 up)    +0.014±0.022 (4/5 up)   
+   coabundance    +0.013±0.003 (5/5 up)    -0.011±0.013 (1/5 up)    -0.005±0.010 (3/5 up)    -0.012±0.038 (3/5 up)   
+   sRNA           +0.001±0.002 (4/5 up)    -0.002±0.002 (1/5 up)    -0.020±0.008 (0/5 up)    -0.037±0.023 (0/5 up)   
+   neighbourhood  +0.015±0.008 (5/5 up)    -0.020±0.007 (0/5 up)    +0.005±0.012 (4/5 up)    +0.002±0.029 (4/5 up)   
+   fusion         +0.036±0.007 (5/5 up)    +0.039±0.002 (5/5 up)    +0.015±0.013 (5/5 up)    +0.028±0.030 (4/5 up)   
+   cooccurrence   +0.123±0.015 (5/5 up)    +0.132±0.014 (5/5 up)    +0.074±0.014 (5/5 up)    +0.096±0.033 (5/5 up)   
+
+4  LEAVE ONE OUT FROM NONCUR — paired AUPRC change when the layer is removed (negative = it was helping)
+   removed        LPw tt                   LPw tr                   GAT tt                   GAT tr                  
+   co-expr        -0.006±0.002 (0/5 up)    -0.009±0.006 (0/5 up)    -0.013±0.011 (1/5 up)    -0.008±0.008 (1/5 up)   
+   knockout       +0.000±0.002 (2/5 up)    -0.001±0.001 (1/5 up)    -0.009±0.011 (2/5 up)    -0.010±0.016 (1/5 up)   
+   cofitness      -0.007±0.004 (0/5 up)    -0.010±0.006 (0/5 up)    -0.008±0.011 (1/5 up)    -0.006±0.019 (2/5 up)   
+   metabolome     +0.000±0.001 (4/5 up)    -0.000±0.000 (1/5 up)    -0.005±0.013 (3/5 up)    -0.004±0.014 (3/5 up)   
+   PPI            -0.008±0.004 (1/5 up)    -0.020±0.013 (0/5 up)    -0.020±0.011 (0/5 up)    -0.021±0.016 (0/5 up)   
+   genetic        +0.044±0.011 (5/5 up)    -0.003±0.005 (3/5 up)    -0.013±0.009 (0/5 up)    -0.013±0.008 (0/5 up)   
+   coabundance    +0.004±0.003 (4/5 up)    +0.000±0.003 (4/5 up)    -0.006±0.007 (1/5 up)    -0.008±0.013 (2/5 up)   
+   sRNA           +0.000±0.000 (3/5 up)    -0.000±0.000 (0/5 up)    -0.004±0.006 (1/5 up)    -0.000±0.007 (2/5 up)   
+   operon         -0.009±0.005 (0/5 up)    -0.009±0.004 (0/5 up)    -0.014±0.010 (1/5 up)    -0.011±0.013 (1/5 up)   
+   neighbourhood  -0.006±0.005 (1/5 up)    -0.006±0.002 (0/5 up)    -0.005±0.010 (2/5 up)    +0.003±0.011 (2/5 up)   
+   fusion         -0.006±0.003 (0/5 up)    -0.009±0.004 (0/5 up)    -0.007±0.009 (2/5 up)    -0.007±0.005 (1/5 up)   
+   cooccurrence   -0.051±0.005 (0/5 up)    -0.073±0.010 (0/5 up)    -0.077±0.016 (0/5 up)    -0.094±0.015 (0/5 up)   
+   LPw co-membership enrichment per layer on training pairs (NONCUR): operon 22.6x, cooccurrence 20.5x, co-expr 19.6x, neighbourhood 19.0x, fusion 16.8x, cofitness 10.2x, coabundance 6.0x, PPI 5.8x, sRNA 1.6x, knockout 1.6x, genetic 1.6x, metabolome 1.0x
+
+5  CROSS-SOURCE REASONING ON THE CURATION-FREE SET (GAT, NONCUR)
+   tt  L1 early 0.092±0.007 late 0.075±0.005 | L3 early 0.289±0.023 late 0.128±0.016 | DiD +0.144±0.017 (5/5 up)
+   tr  L1 early 0.259±0.014 late 0.192±0.007 | L3 early 0.536±0.023 late 0.326±0.019 | DiD +0.144±0.016 (5/5 up)
+   meta-path NONCUR  MP0  -> MP1   tt +0.016±0.004 (5/5 up)  tr +0.022±0.002 (5/5 up)
+   meta-path NONCUR  MP1  -> MP1u  tt -0.000±0.001 (3/5 up)  tr +0.000±0.000 (4/5 up)
+   meta-path NONCUR  MP1u -> MP2   tt +0.008±0.004 (5/5 up)  tr +0.009±0.002 (5/5 up)
+   meta-path ALLV2   MP0  -> MP1   tt +0.022±0.004 (5/5 up)  tr +0.027±0.002 (5/5 up)
+   meta-path ALLV2   MP1  -> MP1u  tt +0.001±0.001 (4/5 up)  tr +0.002±0.001 (5/5 up)
+   meta-path ALLV2   MP1u -> MP2   tt +0.013±0.007 (5/5 up)  tr +0.017±0.003 (5/5 up)
+   top two-step path coefficients in MP2 (NONCUR):
+      2hop:cooccurrence-cooccurrence   +0.125 ±0.018
+      2hop:genetic-genetic             +0.120 ±0.034
+      2hop:operon-cooccurrence         +0.097 ±0.013
+      2hop:cofitness-operon            +0.097 ±0.017
+      2hop:PPI-cooccurrence            +0.093 ±0.014
+      2hop:knockout-knockout           +0.086 ±0.043
+      2hop:cofitness-cofitness         +0.079 ±0.008
+      2hop:genetic-coabundance         -0.069 ±0.014
+      2hop:PPI-PPI                     +0.060 ±0.007
+      2hop:co-expr-fusion              +0.060 ±0.019
+      2hop:knockout-genetic            +0.058 ±0.023
+      2hop:co-expr-coabundance         +0.054 ±0.003
+
+6  CONTROLS — degree-preserving shuffle (chance ≈ 0.04 test-test)
+   NONCUR   LPw tt 0.040±0.002 tr 0.036±0.010 | GAT tt 0.044±0.004 tr 0.056±0.006
+   XALL     LPw tt 0.040±0.002 tr 0.043±0.014 | GAT tt 0.048±0.002 tr 0.060±0.005
+   ALLV2    LPw tt 0.041±0.002 tr 0.059±0.014 | GAT tt     -       tr     -      

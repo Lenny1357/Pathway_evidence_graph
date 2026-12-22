@@ -1,0 +1,68 @@
+{
+ "name": "A6 minus GPR",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 4,
+ "tt": {
+  "auroc": 0.6764253122148821,
+  "auprc": 0.16241778323202943,
+  "base": 0.03756587959415848,
+  "p@10": 0.19690721649484536,
+  "mrr": 0.4740439013331208,
+  "hit@10": 0.6701030927835051,
+  "n_query": 291,
+  "n_pos": 1618,
+  "n_neg": 41453
+ },
+ "tr": {
+  "auroc": 0.7970076303426998,
+  "auprc": 0.35212782231112866,
+  "base": 0.037665136776068274,
+  "p@10": 0.42721088435374155,
+  "mrr": 0.5036240140479676,
+  "hit@10": 0.5884353741496599,
+  "n_query": 294,
+  "n_pos": 7829,
+  "n_neg": 200029
+ },
+ "val_auprc": 0.14218883299979135,
+ "best_step": 525,
+ "steps": 600,
+ "sec": 19.4,
+ "gates": [
+  {
+   "co_expressed": 0.24699999392032623,
+   "same_operon": 0.2240000069141388,
+   "regulates": 0.19599999487400055,
+   "perturbation_affects": 0.13099999725818634,
+   "complex_subunit": 0.20200000703334808
+  },
+  {
+   "co_expressed": 0.2750000059604645,
+   "same_operon": 0.25999999046325684,
+   "regulates": 0.1459999978542328,
+   "perturbation_affects": 0.11800000071525574,
+   "complex_subunit": 0.20100000500679016
+  },
+  {
+   "co_expressed": 0.2590000033378601,
+   "same_operon": 0.26899999380111694,
+   "regulates": 0.12399999797344208,
+   "perturbation_affects": 0.10899999737739563,
+   "complex_subunit": 0.23899999260902405
+  }
+ ],
+ "n_params": 84620,
+ "device": "cuda"
+}

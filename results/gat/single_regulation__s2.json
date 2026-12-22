@@ -1,0 +1,52 @@
+{
+ "name": "single regulation",
+ "types": [
+  "regulates"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 2,
+ "tt": {
+  "auroc": 0.6124316766535651,
+  "auprc": 0.09500907293815757,
+  "base": 0.037147964988043,
+  "p@10": 0.12268041237113403,
+  "mrr": 0.30125773175597503,
+  "hit@10": 0.5017182130584192,
+  "n_query": 291,
+  "n_pos": 1600,
+  "n_neg": 41471
+ },
+ "tr": {
+  "auroc": 0.7093670840389709,
+  "auprc": 0.18535074633807136,
+  "base": 0.03783352096142559,
+  "p@10": 0.2115646258503401,
+  "mrr": 0.31178739690378965,
+  "hit@10": 0.42857142857142855,
+  "n_query": 294,
+  "n_pos": 7864,
+  "n_neg": 199994
+ },
+ "val_auprc": 0.10616666588887247,
+ "best_step": 225,
+ "steps": 375,
+ "sec": 3.4,
+ "gates": [
+  {
+   "regulates": 1.0
+  },
+  {
+   "regulates": 1.0
+  },
+  {
+   "regulates": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

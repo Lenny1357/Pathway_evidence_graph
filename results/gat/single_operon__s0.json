@@ -1,0 +1,52 @@
+{
+ "name": "single operon",
+ "types": [
+  "same_operon"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 0,
+ "tt": {
+  "auroc": 0.5974896895802975,
+  "auprc": 0.0980469532737791,
+  "base": 0.03944649532167816,
+  "p@10": 0.13,
+  "mrr": 0.3822443156622418,
+  "hit@10": 0.5448275862068965,
+  "n_query": 290,
+  "n_pos": 1699,
+  "n_neg": 41372
+ },
+ "tr": {
+  "auroc": 0.6966639883786828,
+  "auprc": 0.21883998185724998,
+  "base": 0.03794898440281346,
+  "p@10": 0.26360544217687076,
+  "mrr": 0.37030909136277906,
+  "hit@10": 0.41156462585034015,
+  "n_query": 294,
+  "n_pos": 7888,
+  "n_neg": 199970
+ },
+ "val_auprc": 0.11684297578460115,
+ "best_step": 510,
+ "steps": 600,
+ "sec": 10.8,
+ "gates": [
+  {
+   "same_operon": 1.0
+  },
+  {
+   "same_operon": 1.0
+  },
+  {
+   "same_operon": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

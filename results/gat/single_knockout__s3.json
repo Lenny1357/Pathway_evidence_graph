@@ -1,0 +1,52 @@
+{
+ "name": "single knockout",
+ "types": [
+  "perturbation_affects"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "all",
+ "split": 3,
+ "tt": {
+  "auroc": 0.5513450875235436,
+  "auprc": 0.06375769429047862,
+  "base": 0.04070023914002461,
+  "p@10": 0.0859106529209622,
+  "mrr": 0.20510255453337214,
+  "hit@10": 0.43986254295532645,
+  "n_query": 291,
+  "n_pos": 1753,
+  "n_neg": 41318
+ },
+ "tr": {
+  "auroc": 0.6102034336787912,
+  "auprc": 0.09524079221508917,
+  "base": 0.03809812468127279,
+  "p@10": 0.12959183673469385,
+  "mrr": 0.19229345248940435,
+  "hit@10": 0.30952380952380953,
+  "n_query": 294,
+  "n_pos": 7919,
+  "n_neg": 199939
+ },
+ "val_auprc": 0.05467251769188856,
+ "best_step": 330,
+ "steps": 480,
+ "sec": 4.4,
+ "gates": [
+  {
+   "perturbation_affects": 1.0
+  },
+  {
+   "perturbation_affects": 1.0
+  },
+  {
+   "perturbation_affects": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

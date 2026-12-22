@@ -1,0 +1,86 @@
+======================================================================================================================
+ROUND 4 — data/ecoli_v3: cleaned evidence set, co-fitness cut-offs, co-occurrence check (5 node splits)
+GAT configs loaded: 24 | fast configs: 29
+
+1  DROP sRNA CO-TARGETS AND KNOCKOUT-METABOLOME — NONCUR_v2 (with them) -> NONCUR_C (without), paired AUPRC
+   kegg  tt  LPw 0.207±0.016 -> 0.207±0.016  +0.000±0.001 (2/5 up) | GAT 0.289±0.027 -> 0.297±0.026  +0.008±0.005 (4/5 up)
+   kegg  tr  LPw 0.517±0.023 -> 0.516±0.023  -0.001±0.001 (0/5 up) | GAT 0.537±0.025 -> 0.546±0.032  +0.009±0.008 (4/5 up)
+   go    tt  LPw 0.100±0.011 -> 0.100±0.011  +0.000±0.000 (5/5 up) | GAT 0.179±0.015 -> 0.169±0.015  -0.009±0.006 (0/5 up)
+   go    tr  LPw 0.251±0.014 -> 0.251±0.014  -0.000±0.000 (0/5 up) | GAT 0.369±0.018 -> 0.352±0.016  -0.018±0.011 (1/5 up)
+
+2  CO-FITNESS CUT-OFFS — coverage, edge precision (enrichment over base rate) and value alone / in groups
+   layer          genes  lab.genes | KEGG: lab.pairs prec enr     | GO: lab.pairs prec enr       | LP kegg tt   LP go tt    
+   cofitness       1106   445/809  |     1830 0.383  10.2x       |     3414 0.342   7.8x       | 0.070±0.008  0.061±0.003 
+   cofit-loose     1521   543/1048 |     2279 0.342   9.1x       |     5157 0.268   6.1x       | 0.073±0.007  0.062±0.003 
+   cofit-all       3141   862/1774 |     2978 0.294   7.8x       |     7778 0.200   4.6x       | 0.073±0.006  0.059±0.002 
+   (lab.genes = KEGG-labelled / GO-labelled genes touched)
+   kegg  MEAS_C    cofitness -> cofit_loose  LPw tt -0.002±0.003 (2/5 up) tr -0.002±0.003 (2/5 up) | GAT tt +0.000±0.010 (1/5 up) tr -0.006±0.012 (1/5 up)
+   kegg  MEAS_C    cofitness -> cofit_all    LPw tt -0.004±0.002 (0/5 up) tr -0.005±0.007 (2/5 up) | GAT tt +0.006±0.013 (3/5 up) tr +0.008±0.019 (3/5 up)
+   kegg  NONCUR_C  cofitness -> cofit_loose  LPw tt -0.000±0.002 (3/5 up) tr +0.001±0.003 (3/5 up) | GAT tt -0.022±0.009 (0/5 up) tr -0.024±0.016 (1/5 up)
+   kegg  NONCUR_C  cofitness -> cofit_all    LPw tt -0.003±0.002 (0/5 up) tr -0.001±0.003 (3/5 up) | GAT tt -0.029±0.027 (0/5 up) tr -0.041±0.045 (0/5 up)
+   go    MEAS_C    cofitness -> cofit_loose  LPw tt +0.000±0.001 (3/5 up) tr +0.001±0.002 (3/5 up) | GAT tt +0.001±0.010 (3/5 up) tr -0.002±0.027 (3/5 up)
+   go    MEAS_C    cofitness -> cofit_all    LPw tt -0.000±0.001 (3/5 up) tr +0.001±0.002 (2/5 up) | GAT tt +0.004±0.013 (3/5 up) tr +0.015±0.035 (3/5 up)
+   go    NONCUR_C  cofitness -> cofit_loose  LPw tt +0.000±0.000 (3/5 up) tr +0.001±0.001 (5/5 up) | GAT tt +0.005±0.003 (5/5 up) tr +0.011±0.004 (5/5 up)
+   go    NONCUR_C  cofitness -> cofit_all    LPw tt -0.002±0.001 (0/5 up) tr +0.002±0.001 (5/5 up) | GAT tt +0.002±0.004 (3/5 up) tr +0.011±0.009 (4/5 up)
+
+3  CO-OCCURRENCE AND THE OTHER LAYERS UNDER GO LABELS
+   base rate (random labelled pair shares a term): KEGG 0.038  GO 0.044
+   labelled genes: KEGG 1177, GO 2365; y-named among them: KEGG 61, GO 293
+
+   a) each layer alone: edge enrichment and LP AUPRC test-test, KEGG vs GO (sorted by GO enrichment)
+   layer          enr KEGG   enr GO     LP tt KEGG   LP tt GO    
+   complex            26.1x     21.0x  0.073±0.007  0.082±0.006 
+   operon             21.9x     13.9x  0.122±0.011  0.077±0.009 
+   neighbourhood      18.3x     10.5x  0.106±0.011  0.073±0.007 
+   fusion             16.1x     10.2x  0.092±0.015  0.062±0.002 
+   co-expr            18.9x      9.3x  0.109±0.008  0.067±0.005 
+   cooccurrence       19.2x      8.8x  0.218±0.025  0.111±0.009 
+   GPR                10.8x      8.1x  0.228±0.022  0.113±0.010 
+   cofitness          10.2x      7.8x  0.070±0.008  0.061±0.003 
+   coabundance         6.4x      4.6x  0.050±0.004  0.056±0.006 
+   PPI                 5.5x      4.6x  0.067±0.005  0.069±0.007 
+   genetic             1.6x      2.2x  0.051±0.001  0.067±0.006 
+   sRNA                1.8x      1.8x  0.039±0.002  0.045±0.002 
+   regulation          6.8x      1.7x  0.073±0.005  0.058±0.005 
+   knockout            1.8x      1.3x  0.055±0.006  0.049±0.002 
+   metabolome          0.8x      0.9x  0.041±0.002  0.046±0.001 
+
+   b) groups, AUPRC tt | tr — KEGG vs GO
+   group                  LPw KEGG                   LPw GO                     GAT KEGG                   GAT GO                    
+   MEAS_C                 0.107 | 0.322              0.083 | 0.195              0.161 | 0.352              0.115 | 0.247             
+   GENOMIC                0.240 | 0.453              0.114 | 0.214              0.231 | 0.447              0.124 | 0.273             
+   NONCUR_C               0.207 | 0.516              0.100 | 0.251              0.297 | 0.546              0.169 | 0.352             
+   NONCUR_C-cooc          0.157 | 0.443              0.092 | 0.230              0.209 | 0.443              0.141 | 0.313             
+   XALL_C                 0.213 | 0.525              0.101 | 0.253              0.315 | 0.568              0.209 | 0.402             
+   ALL_C                  0.314 | 0.639              0.116 | 0.286              0.437 | 0.685              0.240 | 0.436             
+
+   c) what co-occurrence contributes: NONCUR_C minus (NONCUR_C without co-occurrence), paired
+   kegg  tt    LPw +0.051±0.005 (5/5 up) | GAT +0.088±0.020 (5/5 up)
+   kegg  tr    LPw +0.073±0.010 (5/5 up) | GAT +0.102±0.026 (5/5 up)
+   kegg  tr_y  LPw +0.124±0.082 (4/5 up) | GAT +0.191±0.080 (5/5 up)
+   go    tt    LPw +0.008±0.003 (5/5 up) | GAT +0.028±0.003 (5/5 up)
+   go    tr    LPw +0.021±0.004 (5/5 up) | GAT +0.039±0.009 (5/5 up)
+   go    tr_y  LPw +0.006±0.002 (5/5 up) | GAT +0.009±0.027 (4/5 up)
+   and what the curated layers add on top of curation-free evidence (XALL_C - NONCUR_C; ALL_C - XALL_C = GPR):
+   kegg  regulation+complex: LPw tt +0.006±0.002 (5/5 up) GAT tt +0.018±0.014 (5/5 up) | GPR: LPw tt +0.101±0.020 (5/5 up) GAT tt +0.122±0.021 (5/5 up)
+   go    regulation+complex: LPw tt +0.001±0.001 (3/5 up) GAT tt +0.040±0.017 (5/5 up) | GPR: LPw tt +0.015±0.003 (5/5 up) GAT tt +0.031±0.008 (5/5 up)
+
+   d) POORLY CHARACTERISED GENES — test-train with y-named query genes only (AUPRC, P@10; base rate in brackets)
+   group / method         KEGG                                   GO                                    
+   MEAS_C LPw             0.117 P@10 0.159 (0.040, n=14)         0.068 P@10 0.133 (0.035, n=69)        
+   MEAS_C GAT             0.169 P@10 0.172 (0.040, n=14)         0.078 P@10 0.134 (0.035, n=69)        
+   GENOMIC LPw            0.334 P@10 0.384 (0.040, n=14)         0.112 P@10 0.238 (0.035, n=69)        
+   GENOMIC GAT            0.327 P@10 0.324 (0.040, n=14)         0.103 P@10 0.180 (0.035, n=69)        
+   NONCUR_C LPw           0.338 P@10 0.403 (0.040, n=14)         0.119 P@10 0.257 (0.035, n=69)        
+   NONCUR_C GAT           0.440 P@10 0.428 (0.040, n=14)         0.134 P@10 0.239 (0.035, n=69)        
+   NONCUR_C-cooc LPw      0.214 P@10 0.290 (0.040, n=14)         0.113 P@10 0.243 (0.035, n=69)        
+   NONCUR_C-cooc GAT      0.249 P@10 0.250 (0.040, n=14)         0.125 P@10 0.238 (0.035, n=69)        
+   XALL_C LPw             0.342 P@10 0.413 (0.040, n=14)         0.119 P@10 0.259 (0.035, n=69)        
+   XALL_C GAT             0.373 P@10 0.367 (0.040, n=14)         0.161 P@10 0.265 (0.035, n=69)        
+   ALL_C LPw              0.386 P@10 0.455 (0.040, n=14)         0.127 P@10 0.268 (0.035, n=69)        
+   ALL_C GAT              0.424 P@10 0.393 (0.040, n=14)         0.164 P@10 0.274 (0.035, n=69)        
+   all genes, for comparison (test-train AUPRC): NONCUR_C GAT KEGG 0.546±0.032 GO 0.352±0.016
+
+4  CONTROLS — degree-preserving shuffle of NONCUR_C
+   kegg  base tt 0.038 | LPw tt 0.040±0.002 tr 0.046±0.012 | GAT tt 0.046±0.004 tr 0.058±0.007
+   go    base tt 0.044 | LPw tt 0.054±0.003 tr 0.064±0.003 | GAT tt 0.058±0.004 tr 0.061±0.004

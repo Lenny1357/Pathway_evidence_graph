@@ -1,0 +1,57 @@
+{
+ "name": "A6 untyped",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit",
+  "gpr_shared_metabolite"
+ ],
+ "arch": "early",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "untyped",
+ "labels": "all",
+ "split": 2,
+ "tt": {
+  "auroc": 0.7216587344168214,
+  "auprc": 0.20419469734484996,
+  "base": 0.037147964988043,
+  "p@10": 0.23298969072164952,
+  "mrr": 0.45683124800001296,
+  "hit@10": 0.6872852233676976,
+  "n_query": 291,
+  "n_pos": 1600,
+  "n_neg": 41471
+ },
+ "tr": {
+  "auroc": 0.8489317398875985,
+  "auprc": 0.41079578659201704,
+  "base": 0.03783352096142559,
+  "p@10": 0.4489795918367347,
+  "mrr": 0.5428253203937712,
+  "hit@10": 0.6700680272108843,
+  "n_query": 294,
+  "n_pos": 7864,
+  "n_neg": 199994
+ },
+ "val_auprc": 0.267909804840182,
+ "best_step": 600,
+ "steps": 600,
+ "sec": 7.9,
+ "gates": [
+  {
+   "any": 1.0
+  },
+  {
+   "any": 1.0
+  },
+  {
+   "any": 1.0
+  }
+ ],
+ "n_params": 33872,
+ "device": "cuda"
+}

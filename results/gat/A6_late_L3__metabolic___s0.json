@@ -1,0 +1,56 @@
+{
+ "name": "A6 late L3 [metabolic]",
+ "types": [
+  "co_expressed",
+  "same_operon",
+  "regulates",
+  "perturbation_affects",
+  "complex_subunit",
+  "gpr_shared_metabolite"
+ ],
+ "arch": "late",
+ "layers": 3,
+ "gate": "softmax",
+ "input": "random",
+ "view": "typed",
+ "labels": "metabolic",
+ "split": 0,
+ "tt": {
+  "auroc": 0.7248984536662441,
+  "auprc": 0.1682144140078856,
+  "base": 0.04735554300771692,
+  "p@10": 0.18070175438596492,
+  "mrr": 0.4524457629106838,
+  "hit@10": 0.7192982456140351,
+  "n_query": 228,
+  "n_pos": 1258,
+  "n_neg": 25307
+ },
+ "tr": {
+  "auroc": 0.850951337025531,
+  "auprc": 0.4112565888408677,
+  "base": 0.0482976482976483,
+  "p@10": 0.4575757575757575,
+  "mrr": 0.5840900394361124,
+  "hit@10": 0.7445887445887446,
+  "n_query": 231,
+  "n_pos": 6192,
+  "n_neg": 122013
+ },
+ "val_auprc": 0.21732969842651018,
+ "best_step": 555,
+ "steps": 600,
+ "sec": 28.2,
+ "gates": [
+  {
+   "co_expressed": 0.16699999570846558,
+   "same_operon": 0.17900000512599945,
+   "regulates": 0.15000000596046448,
+   "perturbation_affects": 0.13699999451637268,
+   "complex_subunit": 0.15700000524520874,
+   "gpr_shared_metabolite": 0.20999999344348907
+  }
+ ],
+ "n_params": 161633,
+ "device": "cuda"
+}

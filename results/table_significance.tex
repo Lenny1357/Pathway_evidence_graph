@@ -1,0 +1,176 @@
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Training length and method (KEGG, original graph). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+Six layers, GAT: 3,000 vs 600 steps, test-test & +0.026 & 5/5 & 2.62 & 0.059 & 0.412 \\
+Six layers, GAT: 3,000 vs 600 steps, test-train & +0.036 & 5/5 & 1.95 & 0.123 & 0.614 \\
+Five layers, GAT: 3,000 vs 600 steps, test-test & +0.009 & 4/5 & 1.28 & 0.270 & 0.810 \\
+Six layers, 600 steps: GAT minus LPw, test-train & -0.027 & 0/5 & -2.39 & 0.075 & 0.449 \\
+Six layers, converged: GAT minus LPw, test-test & +0.024 & 4/5 & 1.74 & 0.158 & 0.630 \\
+Six layers, converged: GAT minus LPw, test-train & +0.010 & 2/5 & 0.40 & 0.709 & 0.810 \\
+Five layers, converged: GAT minus LPw, test-test & +0.048 & 5/5 & 5.40 & 0.006 & \textbf{0.045} \\
+Five layers, converged: GAT minus LPw, test-train & +0.017 & 4/5 & 0.96 & 0.392 & 0.810 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Leave one out from the original six layers (KEGG, test-test). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+GAT (converged): remove co-expr & +0.002 & 3/5 & 0.18 & 0.866 & 1.000 \\
+LPw: remove co-expr & -0.029 & 0/5 & -3.71 & 0.021 & 0.166 \\
+GAT (converged): remove operon & +0.008 & 3/5 & 0.60 & 0.580 & 1.000 \\
+LPw: remove operon & -0.035 & 0/5 & -6.32 & 0.003 & \textbf{0.035} \\
+GAT (converged): remove regulation & -0.010 & 2/5 & -0.41 & 0.703 & 1.000 \\
+LPw: remove regulation & -0.002 & 2/5 & -0.36 & 0.737 & 1.000 \\
+GAT (converged): remove knockout & +0.009 & 3/5 & 0.66 & 0.542 & 1.000 \\
+LPw: remove knockout & +0.013 & 5/5 & 1.71 & 0.162 & 1.000 \\
+GAT (converged): remove complex & +0.001 & 2/5 & 0.06 & 0.954 & 1.000 \\
+LPw: remove complex & -0.005 & 0/5 & -7.39 & 0.002 & \textbf{0.021} \\
+GAT (converged): remove GPR & -0.137 & 0/5 & -4.10 & 0.015 & 0.133 \\
+LPw: remove GPR & -0.159 & 0/5 & -6.32 & 0.003 & \textbf{0.035} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Cross-source reasoning (KEGG, test-test). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+Early-late DiD, original, 600 steps, six layers & +0.081 & 5/5 & 3.57 & 0.023 & 0.164 \\
+Early-late DiD, original, 600 steps, five layers & +0.049 & 5/5 & 3.15 & 0.035 & 0.173 \\
+Early-late DiD, original, converged, six layers & +0.094 & 5/5 & 2.81 & 0.048 & 0.173 \\
+Early-late DiD, original, converged, five layers & +0.040 & 5/5 & 4.97 & 0.008 & 0.061 \\
+Early-late DiD, revised GAT, six layers & +0.106 & 5/5 & 7.05 & 0.002 & \textbf{0.019} \\
+Early-late DiD, revised GAT, five layers & +0.043 & 5/5 & 2.30 & 0.083 & 0.173 \\
+Early-late DiD, extended graph, curation-free & +0.144 & 5/5 & 9.66 & $<$0.001 & \textbf{0.006} \\
+Untyped minus typed edges (converged, six layers) & -0.064 & 0/5 & -3.52 & 0.024 & 0.164 \\
+Meta-path MP1u to MP2, six layers & +0.011 & 5/5 & 3.11 & 0.036 & 0.173 \\
+Meta-path MP1u to MP2, extended curation-free & +0.008 & 5/5 & 2.56 & 0.063 & 0.173 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Revised architecture (KEGG, six layers, test-test). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
++ GATv2 (vs previous step) & +0.009 & 2/5 & 0.42 & 0.699 & 1.000 \\
++ sum channel (vs previous step) & +0.007 & 5/5 & 1.74 & 0.156 & 1.000 \\
++ signed, bidirectional (vs previous step) & +0.016 & 3/5 & 0.71 & 0.515 & 1.000 \\
++ knockout normalised (vs previous step) & +0.005 & 3/5 & 0.41 & 0.700 & 1.000 \\
+Knockout as features vs as signed edges & -0.012 & 2/5 & -0.69 & 0.526 & 1.000 \\
+All changes vs original GAT (converged) & +0.035 & 4/5 & 1.28 & 0.269 & 1.000 \\
+residual, 3 layers vs best 3-layer & -0.025 & 0/5 & -1.83 & 0.142 & 1.000 \\
+residual, 4 layers vs best 3-layer & -0.024 & 0/5 & -1.90 & 0.130 & 1.000 \\
+residual, 6 layers vs best 3-layer & -0.020 & 1/5 & -0.91 & 0.414 & 1.000 \\
+no residual, 6 layers vs best 3-layer & -0.010 & 3/5 & -0.36 & 0.740 & 1.000 \\
+residual + APPNP vs best 3-layer & -0.064 & 0/5 & -4.51 & 0.011 & 0.151 \\
+Per-gene head + C\&S minus LPw, six layers & +0.031 & 4/5 & 1.29 & 0.267 & 1.000 \\
+Per-gene head + C\&S minus LPw, five layers & +0.068 & 5/5 & 3.52 & 0.024 & 0.318 \\
+Per-gene head + C\&S minus pair head, test-train P@10, six layers & +0.028 & 5/5 & 1.60 & 0.186 & 1.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Extended graph (KEGG, GAT, test-test). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+Six new measured layers on co-expression + knockout & +0.052 & 5/5 & 4.57 & 0.010 & 0.215 \\
+Curation-free vs original five & +0.083 & 5/5 & 5.98 & 0.004 & 0.095 \\
+Original five + all new layers & +0.108 & 5/5 & 10.30 & $<$0.001 & \textbf{0.013} \\
+Regulation + complex on curation-free & +0.025 & 5/5 & 2.09 & 0.105 & 1.000 \\
+GPR on everything else & +0.129 & 5/5 & 6.04 & 0.004 & 0.095 \\
+Add cofitness to original five & -0.000 & 3/5 & -0.04 & 0.973 & 1.000 \\
+Add metabolome to original five & -0.002 & 2/5 & -0.25 & 0.812 & 1.000 \\
+Add PPI to original five & +0.008 & 4/5 & 0.87 & 0.431 & 1.000 \\
+Add genetic to original five & +0.011 & 4/5 & 1.63 & 0.179 & 1.000 \\
+Add coabundance to original five & -0.005 & 3/5 & -0.57 & 0.601 & 1.000 \\
+Add sRNA to original five & -0.020 & 0/5 & -2.70 & 0.054 & 1.000 \\
+Add neighbourhood to original five & +0.005 & 4/5 & 0.44 & 0.685 & 1.000 \\
+Add fusion to original five & +0.015 & 5/5 & 1.35 & 0.249 & 1.000 \\
+Add cooccurrence to original five & +0.074 & 5/5 & 6.01 & 0.004 & 0.095 \\
+Remove co-expr from curation-free & -0.013 & 1/5 & -1.33 & 0.254 & 1.000 \\
+Remove knockout from curation-free & -0.009 & 2/5 & -0.99 & 0.380 & 1.000 \\
+Remove cofitness from curation-free & -0.008 & 1/5 & -0.84 & 0.450 & 1.000 \\
+Remove metabolome from curation-free & -0.005 & 3/5 & -0.41 & 0.702 & 1.000 \\
+Remove PPI from curation-free & -0.020 & 0/5 & -2.09 & 0.105 & 1.000 \\
+Remove genetic from curation-free & -0.013 & 0/5 & -1.71 & 0.162 & 1.000 \\
+Remove coabundance from curation-free & -0.006 & 1/5 & -1.01 & 0.370 & 1.000 \\
+Remove sRNA from curation-free & -0.004 & 1/5 & -0.66 & 0.543 & 1.000 \\
+Remove operon from curation-free & -0.014 & 1/5 & -1.65 & 0.173 & 1.000 \\
+Remove neighbourhood from curation-free & -0.005 & 2/5 & -0.55 & 0.611 & 1.000 \\
+Remove fusion from curation-free & -0.007 & 2/5 & -0.87 & 0.432 & 1.000 \\
+Remove cooccurrence from curation-free & -0.077 & 0/5 & -5.58 & 0.005 & 0.111 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Follow-up checks (GAT, test-test). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+Drop sRNA + metabolome, KEGG & +0.008 & 4/5 & 1.67 & 0.171 & 0.645 \\
+Co-fitness $\rightarrow$ cofit-loose in curation-free, KEGG & -0.022 & 0/5 & -2.70 & 0.054 & 0.324 \\
+Co-fitness $\rightarrow$ cofit-all in curation-free, KEGG & -0.029 & 0/5 & -1.20 & 0.295 & 0.645 \\
+Drop sRNA + metabolome, GO & -0.009 & 0/5 & -1.91 & 0.129 & 0.645 \\
+Co-fitness $\rightarrow$ cofit-loose in curation-free, GO & +0.005 & 5/5 & 1.78 & 0.149 & 0.645 \\
+Co-fitness $\rightarrow$ cofit-all in curation-free, GO & +0.002 & 3/5 & 0.62 & 0.569 & 0.645 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Label dependence (extended graph, GAT). Mean paired difference over five splits, corrected resampled $t$ (df = 4), two-sided $p$, Holm-adjusted within this table.}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Comparison} & \textbf{Mean $\Delta$} & \textbf{Up} & $t$ & $p$ & $p_{\text{Holm}}$ \\
+\midrule
+Co-occurrence gain, KEGG, test-test & +0.088 & 5/5 & 5.09 & 0.007 & 0.063 \\
+Co-occurrence gain, KEGG, test-train & +0.102 & 5/5 & 4.43 & 0.011 & 0.080 \\
+Co-occurrence gain, KEGG, y-genes & +0.191 & 5/5 & 2.71 & 0.054 & 0.161 \\
+GPR gain, KEGG, test-test & +0.122 & 5/5 & 6.74 & 0.003 & \textbf{0.033} \\
+GAT minus LPw, curation-free, KEGG & +0.090 & 5/5 & 6.50 & 0.003 & \textbf{0.035} \\
+Curation-free minus shuffled, KEGG & +0.251 & 5/5 & 10.11 & $<$0.001 & \textbf{0.008} \\
+Co-occurrence gain, GO, test-test & +0.028 & 5/5 & 12.27 & $<$0.001 & \textbf{0.004} \\
+Co-occurrence gain, GO, test-train & +0.039 & 5/5 & 5.08 & 0.007 & 0.063 \\
+Co-occurrence gain, GO, y-genes & +0.009 & 4/5 & 0.38 & 0.721 & 0.721 \\
+GPR gain, GO, test-test & +0.031 & 5/5 & 4.21 & 0.014 & 0.081 \\
+GAT minus LPw, curation-free, GO & +0.069 & 5/5 & 11.88 & $<$0.001 & \textbf{0.005} \\
+Curation-free minus shuffled, GO & +0.111 & 5/5 & 8.51 & 0.001 & \textbf{0.015} \\
+Co-occurrence gain, KEGG minus GO, test-test & +0.060 & \dsh & 3.44 & 0.025 & 0.124 \\
+Co-occurrence gain, KEGG minus GO, y-genes & +0.182 & \dsh & 2.44 & 0.059 & 0.161 \\
+GPR gain, KEGG minus GO, test-test & +0.091 & \dsh & 4.68 & 0.005 & \textbf{0.048} \\
+Shuffled control above chance, KEGG & +0.007 & 5/5 & 3.10 & 0.036 & 0.145 \\
+Shuffled control above chance, GO & +0.013 & 5/5 & 5.91 & 0.004 & \textbf{0.045} \\
+\bottomrule
+\end{tabular}
+\end{table}
